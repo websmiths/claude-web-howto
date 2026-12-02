@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study 2: This teaching site – Website notes</title>
+<meta name="description" content="How we built this site of case studies with Claude Code: outline, style mock-ups, facts from the record, and a private GitHub repo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Kalam&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">Website notes</a>
+    <nav aria-label="Main"><a href="../index.html" aria-current="page">Case studies</a><a href="../toolkit.html">Toolkit</a></nav>
+  </header>
+
+  <main id="main">
+  <div class="head">
+    <div>
+      <div class="crumb"><a href="../index.html">Case studies</a> / 2</div>
+      <h1>Building this teaching site</h1>
+      <p class="lede">A short, slightly circular one. How we made the site you are reading: an outline first, four style mock-ups, facts taken from the record of case study 1, and a private GitHub repo.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Result</dt><dd>This site: home, toolkit, two case studies and a template</dd></div>
+      <div><dt>Time</dt><dd>About 40 minutes of chat</dd></div>
+      <div><dt>Prompts</dt><dd>6: one in the first session, five here</dd></div>
+      <div><dt>Rounds</dt><dd>1 outline, 4 style mock-ups, 2 palettes, 2 commits</dd></div>
+      <div><dt>Cost</dt><dd>Free. A private GitHub repo, not published yet.</dd></div>
+      <div><dt>Tools</dt><dd>Claude Code (a side session), the browser pane, Git, <code>gh</code></dd></div>
+    </dl>
+  </div>
+
+  <section aria-labelledby="h-diff1">
+    <h2 id="h-diff1">How this one is different</h2>
+    <div class="prose">
+      <p>Case study 1 was a website for a client. This one is a website <i>about</i> building a website. There was no client and no domain. The hard parts were the tone, and getting the facts right from a long chat history.</p>
+      <p>It also shows two things case study 1 did not: starting work in a <b>side session</b>, and adding a request <b>while Claude is working</b>.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">The 9 steps</h2>
+    <p class="note">Three phases: plan it, design it, then build and ship it. Click a step to jump to it.</p>
+    <nav class="route" aria-label="Steps">
+      <ol style="--n: 9">
+        <li class="phase-build"><a href="#s01"><span class="n">01</span><span class="dot"></span>Side session</a></li>
+        <li class="phase-build"><a href="#s02"><span class="n">02</span><span class="dot"></span>Outline</a></li>
+        <li class="phase-refine"><a href="#s03"><span class="n">03</span><span class="dot"></span>Mock-ups</a></li>
+        <li class="phase-refine"><a href="#s04"><span class="n">04</span><span class="dot"></span>Feedback</a></li>
+        <li class="phase-online"><a href="#s05"><span class="n">05</span><span class="dot"></span>The record</a></li>
+        <li class="phase-online"><a href="#s06"><span class="n">06</span><span class="dot"></span>Mid-turn ask</a></li>
+        <li class="phase-online"><a href="#s07"><span class="n">07</span><span class="dot"></span>Build and check</a></li>
+        <li class="phase-online"><a href="#s08"><span class="n">08</span><span class="dot"></span>GitHub</a></li>
+        <li class="phase-online"><a href="#s09"><span class="n">09</span><span class="dot"></span>This page</a></li>
+      </ol>
+    </nav>
+    <div class="phases"><span style="--c: var(--asked)">plan</span><span style="--c: var(--why)">design</span><span style="--c: var(--did)">build and ship</span></div>
+  </section>
+
+  <!-- ===================== PLAN ===================== -->
+
+  <article class="step" id="s01">
+    <div>
+      <div class="step-meta">Step 01 <span class="ph">· Plan</span></div>
+      <h3>Ask in the old session, work in a new one</h3>
+      <p>The idea came up at the end of the portfolio project. That session knew the whole story, so I asked there.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">A side task, maybe a separate session: I want to teach someone how to build a website with Claude. Could you bundle this process into a step-by-step presentation? Maybe a PDF, or a small website, which might be simpler. Show the key moments, the essence of my prompts, the prior knowledge you need, and the review and change process. A website could grow, with a page for each kind of web task.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Started a new session for it, with a written brief:
+          <ul>
+            <li>where the sources are: the old chat history, the git log, the README and the questions file</li>
+            <li>the story in 13 steps, and the lessons worth teaching</li>
+            <li>a privacy list: no client email, phone or address, no form key, no personal details about us</li>
+            <li>the style: plain words, short sentences</li>
+            <li>first suggest a format and an outline, then wait. Don't publish or make a repo without asking.</li>
+          </ul></div></div>
+      </div>
+      <div class="turns-note">Paraphrased. The brief was written by the first session, not by me.</div>
+      <div class="why"><span class="label">Why this way</span>A new session starts clean and works in its own folder. The client's project is not touched. The brief carries over only what the new session needs.</div>
+      <div class="back"><span class="label">Looking back</span>The privacy list in the brief did a lot of quiet work. Every later step was checked against it.</div>
+    </div>
+    <aside class="margin">
+      <p>A side session shows up as its own chat in the sidebar. You can open it and talk to it directly.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s02">
+    <div>
+      <div class="step-meta">Step 02 <span class="ph">· Plan</span></div>
+      <h3>Format and outline first</h3>
+      <p>The brief said: suggest, then wait. Claude read the git log, the README and the questions file, and pulled my prompts out of the old chat history.</p>
+      <div class="turns">
+        <div class="turn"><div class="who cl">claude</div><div>Pick a website. Plain HTML and one CSS file, with print styles so any page saves as a PDF. Three pages: Home, a Toolkit page shared by every case study, and case study 1.
+          <div class="ask"><span class="label">Needs your OK</span>Build the site with this outline?</div></div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Good idea. I'd like a couple of prototypes first, for a style that isn't too generic. Two or three static examples that suit teaching, with a bit of flair.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>An outline is cheap to change. A built site is not. The Toolkit page means each new case study does not explain Git again.</div>
+      <div class="back"><span class="label">Looking back</span>"Pick one" in the brief got a clear answer, not a list of pros and cons.</div>
+    </div>
+    <aside class="margin">
+      <p>Every browser can save a page as a PDF. You rarely need both.</p>
+    </aside>
+  </article>
+
+  <!-- ===================== DESIGN ===================== -->
+
+  <article class="step" id="s03">
+    <div>
+      <div class="step-meta">Step 03 <span class="ph">· Design</span></div>
+      <h3>Three style mock-ups, same content</h3>
+      <p>Each mock-up showed the same parts: a header, the step list, two sample steps, the review loop, a few terms and the safety rules. Only the style changed.</p>
+      <div class="turns">
+        <div class="turn"><div class="who cl">claude</div><div>Made three pages and one page to see them side by side:
+          <ul>
+            <li><b>A, Field notebook:</b> warm lined paper, margin notes, prompts on taped cards</li>
+            <li><b>B, Session transcript:</b> dark, terminal look, steps as a chat</li>
+            <li><b>C, Route map:</b> bold, the steps as a metro line, colour codes</li>
+          </ul>
+          Opened each one in the browser pane, found two diagrams with cut-off labels, and fixed them.</div></div>
+      </div>
+      <div class="careful"><span class="label">A snag</span>The browser pane would not take screenshots of files opened straight from the disk. Claude added a small local preview server to the project's settings, and checked the pages there.</div>
+      <div class="why"><span class="label">Why this way</span>Same content means you compare only the style. A side-by-side page makes it one click to switch.</div>
+    </div>
+    <aside class="margin">
+      <p>The mock-ups are still in the repo, in <code>mockups/</code>.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s04">
+    <div>
+      <div class="step-meta">Step 04 <span class="ph">· Design</span></div>
+      <h3>Say what feels wrong, in plain words</h3>
+      <p>None of the three was right, but each had something good.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">The first one looks very Claude-y. The style is nice, maybe a slightly different colour palette. I like some graphic elements from the others. All in all, it seems a bit salesy. I'd like it down to earth and methodical: this is what we did and why, not hype.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Made mock-up D: A, but calmer.
+          <ul>
+            <li>grid paper and new colours, with a switch between two palettes, sage and slate</li>
+            <li>the step line from C, and the "me / claude" chat from B</li>
+            <li>a plain title, a facts box, and "Why this way" and "Looking back" in place of "Lesson"</li>
+          </ul></div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Yes, D in sage.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>Words like "salesy" and "Claude-y" are enough. You don't need design terms. Claude turned them into changes to tone, colour and layout.</div>
+      <div class="back"><span class="label">Looking back</span>A palette switch inside the mock-up was quicker than two more mock-ups. Next time, say the tone you want ("down to earth") in the first prompt.</div>
+    </div>
+    <aside class="margin">
+      <p>"Claude-y" = cream and orange, close to Claude's own look.</p>
+      <p>Mixing parts of different mock-ups is a normal request.</p>
+    </aside>
+  </article>
+
+  <!-- ===================== BUILD AND SHIP ===================== -->
+
+  <article class="step" id="s05">
+    <div>
+      <div class="step-meta">Step 05 <span class="ph">· Build and ship</span></div>
+      <h3>Take the facts from the record</h3>
+      <p>The portfolio project's chat history was a 15 MB file, mostly tool output. Claude pulled out only the readable parts, my prompts and its replies, into a file of about 100 KB, and read it all.</p>
+      <div class="turns">
+        <div class="turn"><div class="who cl">claude</div><div>Wrote all 13 steps from that file. Then went back over the page and removed three things it could not support:
+          <ul>
+            <li>that the "to scale" view became the client's favourite</li>
+            <li>that the first build took about an hour (it was about twenty minutes)</li>
+            <li>that the client's answers came "by phone and email"</li>
+          </ul></div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>A teaching page must be true. The record is better than anyone's memory, Claude's included.</div>
+      <div class="back"><span class="label">Looking back</span>Claude can fill gaps with likely-sounding detail. Ask it to check its draft against the source, or ask "what did you guess?"</div>
+    </div>
+    <aside class="margin">
+      <p>Claude Code keeps each session's history as a file on your computer. A later session can read it.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s06">
+    <div>
+      <div class="step-meta">Step 06 <span class="ph">· Build and ship</span></div>
+      <h3>Add a request while Claude works</h3>
+      <p>While the pages were being written, I thought of something to add. I did not wait.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Maybe also show the number of prompts and rounds in the summary.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Counted from the record: 36 typed prompts plus a few screenshots, and 21 commits, each one live. Added them to the facts box, then carried on.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>A small addition fits into the work that is already going. Stopping and starting again costs more.</div>
+    </div>
+    <aside class="margin">
+      <p>You can type while Claude is busy. It reads your message at its next step.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s07">
+    <div>
+      <div class="step-meta">Step 07 <span class="ph">· Build and ship</span></div>
+      <h3>Build, then check on a phone and for privacy</h3>
+      <p>The site is one CSS file and plain HTML pages, plus a template for the next case study. No build step.</p>
+      <div class="turns">
+        <div class="turn"><div class="who cl">claude</div><div>Checked every page in the browser pane at computer and phone size.
+          <div class="ask"><span class="label">Found</span>On a phone, the Toolkit page was too wide. The hosting table pushed the page out sideways. One CSS rule fixed it.</div>
+          Then searched every file for the items on the privacy list: email addresses, the phone number, the form key, account names. Only the font links matched.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>A phone check finds layout bugs that a laptop hides. A text search is a quick, reliable privacy check.</div>
+    </div>
+    <aside class="margin">
+      <p>The search uses <code>grep</code>, a Terminal tool that finds words in files.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s08">
+    <div>
+      <div class="step-meta">Step 08 <span class="ph">· Build and ship</span></div>
+      <h3>A Git repo, pushed to GitHub as private</h3>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Make it a git repo and push it to GitHub.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Checked that <code>gh</code> was signed in and the repo name was free. Made the repo, the first commit, and a <b>private</b> GitHub repo, all with one command:
+<pre><code>gh repo create claude-web-howto --private --source=. --push</code></pre></div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>I did not say public or private. Private is the safe default. Public can come later with one setting, but once public, you cannot be sure who saw it.</div>
+      <div class="careful"><span class="label">Before you make it public</span>Each commit stores the author's name and email. Check that you are happy for those to be seen, as well as the files.</div>
+    </div>
+    <aside class="margin">
+      <p>To host it on GitHub Pages for free, the repo would need to be public. See case study 1, step 04.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s09">
+    <div>
+      <div class="step-meta">Step 09 <span class="ph">· Build and ship</span></div>
+      <h3>Write the case study of itself</h3>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Then do another case study for this one.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Read this session's own record for the prompts and times, used the case study template, and wrote this page. Added it to the home page, checked it, and pushed it to the same private repo.</div></div>
+      </div>
+      <div class="back"><span class="label">Looking back</span>The template made this quick. The same steps work for any case study: copy the template, fill in the steps, add a card on the home page.</div>
+    </div>
+    <aside class="margin">
+      <p>Yes, this step describes itself.</p>
+    </aside>
+  </article>
+
+  <section aria-labelledby="h-same">
+    <h2 id="h-same">What carried over from case study 1</h2>
+    <div class="grid3">
+      <div class="card"><h4>Plan before building</h4><p>Outline first, then an OK.</p></div>
+      <div class="card"><h4>Compare, don't imagine</h4><p>Mock-ups with the same content, side by side.</p></div>
+      <div class="card"><h4>Plain feedback</h4><p>Say how it feels. Claude works out the change.</p></div>
+      <div class="card"><h4>Check in a browser</h4><p>At phone size too. It found a bug again.</p></div>
+      <div class="card"><h4>Privacy on purpose</h4><p>A list of what must not appear, and a search for it.</p></div>
+      <div class="card"><h4>Safe defaults</h4><p>Private repo unless you say public. Nothing published without asking.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-diff">
+    <h2 id="h-diff">What we would do differently</h2>
+    <div class="prose">
+      <ul>
+        <li>Give the tone in the first prompt. "Down to earth, not salesy" would have saved one round of mock-ups.</li>
+        <li>Decide public or private at the start, so the brief can say it.</li>
+        <li>Ask for a fact check of the draft against the record as a separate step, not as an afterthought.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="More">
+    <a href="portfolio-site.html">← Case study 1</a>
+    <a href="../index.html">All case studies →</a>
+  </nav>
+  </main>
+
+  <footer>Website notes · Case study 2</footer>
+</div>
+</body>
+</html>

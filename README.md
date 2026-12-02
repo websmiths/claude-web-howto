@@ -10,6 +10,7 @@ Plain HTML and one CSS file. No build step.
 | `index.html` | Home page. Lists the case studies. |
 | `toolkit.html` | What to know first: Terminal, Git, GitHub, DNS, hosting, forms, secrets. Shared by every case study. |
 | `cases/portfolio-site.html` | Case study 1: the portfolio site for Soren Carlbergg. |
+| `cases/teaching-site.html` | Case study 2: how this site was built. |
 | `cases/_template.html` | Copy this to start a new case study. |
 | `assets/site.css` | All the styles. The colours are at the top. |
 | `mockups/` | The four style mock-ups from the start. Not linked from the site. |
