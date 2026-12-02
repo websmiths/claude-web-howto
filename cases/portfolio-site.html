@@ -56,9 +56,31 @@
     </div>
   </section>
 
+  <section aria-labelledby="h-style">
+    <h2 id="h-style">The style, and where it came from</h2>
+    <p class="note">The whole look came from one photo of the artist's printed book.</p>
+    <div class="shots">
+      <figure class="shot"><img src="../assets/img/portfolio/book-cover.webp" alt="The printed book cover: a painting on a near-black cover, with the title in white above it and a small italic caption below." width="1000" height="750" loading="lazy"><figcaption><b>The brief.</b> The book cover we gave Claude as the style guide.</figcaption></figure>
+      <figure class="shot"><img src="../assets/img/portfolio/home.webp" alt="The website home page: the same painting on near-black, with the title in white above it." width="1200" height="750" loading="lazy"><figcaption><b>The result.</b> The home page of the finished site.</figcaption></figure>
+    </div>
+    <div class="prose">
+      <ul>
+        <li><b>Plates on black.</b> Every work sits on near-black, with a thin dark edge, like a picture printed in a book. No rounded corners, no shadows.</li>
+        <li><b>One typeface.</b> Optima, as on the cover. Apple devices have it built in. Other devices get Commissioner, a free font with a similar feel.</li>
+        <li><b>Captions like the cover.</b> Titles in italic and in quotes, then the year: <i>'Stormy Monday' 2026</i>. Small grey text for the medium and size.</li>
+        <li><b>Quiet everywhere else.</b> Lowercase menu words, thin lines, slow fades. Nothing competes with the art.</li>
+      </ul>
+    </div>
+    <ul class="swatches" aria-label="Main colours">
+      <li style="--c: #161514">#161514 background</li>
+      <li style="--c: #f2efe9">#f2efe9 text</li>
+      <li style="--c: #a8a39a">#a8a39a captions</li>
+    </ul>
+  </section>
+
   <section aria-labelledby="h-steps">
     <h2 id="h-steps">The 13 steps</h2>
-    <p class="note">Three phases: build it, put it online, then refine it. Click a step to jump to it.</p>
+    <p class="note">Three phases: build it, put it online, then refine it. Click a step to jump to it. All screenshots are of the finished site.</p>
     <nav class="route" aria-label="Steps">
       <ol style="--n: 13">
         <li class="phase-build"><a href="#s01"><span class="n">01</span><span class="dot"></span>Brief</a></li>
@@ -112,6 +134,11 @@
             <li>a layout for the page of each work</li>
           </ul></div></div>
       </div>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/img/portfolio/book.webp" alt="Book view: one large painting with its caption under it." width="1200" height="750" loading="lazy"><figcaption><b>book</b>: one plate per screen</figcaption></figure>
+        <figure class="shot"><img src="../assets/img/portfolio/sheet.webp" alt="Contact sheet view: rows of small paintings, none cropped." width="1200" height="750" loading="lazy"><figcaption><b>contact sheet</b>: neat rows, nothing cropped</figcaption></figure>
+      </div>
+      <figure class="shot"><img src="../assets/img/portfolio/wall.webp" alt="To scale view: paintings in one row at their true sizes compared to each other, with a 1 metre bar on the left." width="1200" height="750" loading="lazy"><figcaption><b>to scale</b>: paintings hung at their true relative size, with a 1 m bar</figcaption></figure>
       <div class="why"><span class="label">Why this way</span>We asked for options, not one answer. Claude built all three gallery views, and the site has a small switch so visitors can choose.</div>
       <div class="back"><span class="label">Looking back</span>We would not have thought of the "to scale" view ourselves. Research by a helper is cheap, so use it for the open questions.</div>
     </div>
@@ -240,6 +267,7 @@
         <div class="turn"><div class="who cl">claude</div><div>Fair point. From the book view the painting hardly moves, so it looks like a fade. Made the grow slower and clearer, and suggested trying it from the contact sheet.</div></div>
         <div class="turn"><div class="who me">me</div><div class="said">Looks good. Let's put it live.</div></div>
       </div>
+      <figure class="shot"><img src="../assets/img/portfolio/work.webp" alt="A single work page: the painting, its caption, a close button and small detail shots below." width="1200" height="750" loading="lazy"><figcaption><b>A work page</b> after the polish rounds: close button, caption, key, and detail shots.</figcaption></figure>
       <p>Other small rounds in this phase: click zones on the left and right of a painting, swipe on phones, a close button, softer hover fades, and a bolder icon.</p>
       <div class="why"><span class="label">Why this way</span>"Just a question" gets an answer before any code changes. A demo on a branch lets you try it without risk.</div>
       <div class="back"><span class="label">Looking back</span>Say it plainly when something is not what you expected. Claude explained why, and fixed it in one round.</div>
@@ -290,6 +318,7 @@
         <div class="turn"><div class="who cl">claude</div><div>Made one local page with five pairs, using the real art and the site's own styles: the top bar, the key button, the to-scale view, a zoom magnifier, and a cropped drawing. You could click and scroll each one.</div></div>
         <div class="turn"><div class="who me">me</div><div class="said">Yes on all but the cropped photo. Keep the artwork as supplied. I like the magnifier.</div></div>
       </div>
+      <figure class="shot"><img src="../assets/img/portfolio/ab.webp" alt="The A/B comparison page: two copies of the site's top bar side by side, A frosted and B flat black." width="1200" height="844" loading="lazy"><figcaption><b>The A/B page.</b> The first pair: a frosted top bar (A) and a flat black one (B). We chose B.</figcaption></figure>
       <div class="why"><span class="label">Why this way</span>Seeing two options next to each other makes the choice fast. The mock-up stayed on the laptop and never went live.</div>
       <div class="back"><span class="label">Looking back</span>We did the same thing for the style of this teaching site: four mock-ups, then a choice.</div>
     </div>
@@ -309,6 +338,7 @@
         <div class="turn"><div class="who me">me</div><div class="said">The menu scrolls away on mobile. Maybe a back-to-top button, or a hamburger menu? Thoughts?</div></div>
         <div class="turn"><div class="who cl">claude</div><div>Add a small back-to-top button, and skip the hamburger: it hides six words behind one more tap. The gap came from a menu bar 52.5 pixels tall, rounded down. Fixed both.</div></div>
       </div>
+      <figure class="shot phone"><img src="../assets/img/portfolio/phone-wall.webp" alt="The to scale view on a phone: paintings in a column, with the 1 metre bar at the top." width="390" height="844" loading="lazy"><figcaption><b>On a phone.</b> The 1 m bar now stays at the top while the paintings scroll.</figcaption></figure>
       <div class="why"><span class="label">Why this way</span>Describe exactly what you see and where. "A thin strip at the very top" was enough for Claude to find a half-pixel bug.</div>
       <div class="back"><span class="label">Looking back</span>Check on a real phone earlier, not only at the end. Ask "thoughts?" when you are not sure; Claude will give a view and a reason.</div>
     </div>

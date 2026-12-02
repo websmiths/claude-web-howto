@@ -26,10 +26,10 @@
       <p class="lede">A short, slightly circular one. How we made the site you are reading: an outline first, four style mock-ups, facts taken from the record of case study 1, and a GitHub repo, private first and then public.</p>
     </div>
     <dl class="facts">
-      <div><dt>Content</dt><dd>Home, toolkit, two case studies and a template</dd></div>
-      <div><dt>Time</dt><dd>About 40 minutes of chat</dd></div>
-      <div><dt>Prompts</dt><dd>6: one in the first session, five here</dd></div>
-      <div><dt>Rounds</dt><dd>1 outline, 4 style mock-ups, 2 palettes, 2 commits</dd></div>
+      <div><dt>Content</dt><dd>Home, toolkit, two case studies with screenshots, and a template</dd></div>
+      <div><dt>Time</dt><dd>About an hour of chat</dd></div>
+      <div><dt>Prompts</dt><dd>9: one in the first session, eight here</dd></div>
+      <div><dt>Rounds</dt><dd>1 outline, 4 style mock-ups, 2 palettes, 5 commits</dd></div>
       <div><dt>Result</dt><dd><a href="https://websmiths.github.io/claude-web-howto/">Live on GitHub Pages</a></dd></div>
       <div><dt>Cost</dt><dd>Free. A public GitHub repo with GitHub Pages.</dd></div>
       <div><dt>Tools</dt><dd>Claude Code (a side session), the browser pane, Git, <code>gh</code></dd></div>
@@ -44,11 +44,35 @@
     </div>
   </section>
 
+  <section aria-labelledby="h-style">
+    <h2 id="h-style">The style we ended up with</h2>
+    <p class="note">Calm and methodical, like a tidy notebook. Steps 03 and 04 show how it got there.</p>
+    <figure class="shot"><img src="../assets/img/teaching/final.webp" alt="The finished case study page: grid paper background, a plain title, a facts box on the right, and a line of numbered steps." width="1200" height="750" loading="lazy"><figcaption><b>The finished style</b>, on case study 1.</figcaption></figure>
+    <div class="prose">
+      <ul>
+        <li><b>Grid paper.</b> A faint grid on off-white, like a maths exercise book. It says "notes", not "brochure".</li>
+        <li><b>Colour means something.</b> Each colour marks one kind of thing, so you can scan a page:</li>
+      </ul>
+    </div>
+    <ul class="swatches" aria-label="Colours and what they mark">
+      <li style="--c: var(--asked)">what I asked</li>
+      <li style="--c: var(--did)">what Claude did</li>
+      <li style="--c: var(--why)">why this way</li>
+      <li style="--c: var(--watch)">be careful</li>
+    </ul>
+    <div class="prose">
+      <ul>
+        <li><b>Four fonts, four jobs.</b> Instrument Sans for headings, Source Serif for reading, JetBrains Mono for labels and code, and Kalam for the handwritten margin notes.</li>
+        <li><b>Plain words.</b> Plain titles, a facts box, and "Why this way" and "Looking back" in place of "Lesson".</li>
+      </ul>
+    </div>
+  </section>
+
   <section aria-labelledby="h-steps">
-    <h2 id="h-steps">The 9 steps</h2>
+    <h2 id="h-steps">The 10 steps</h2>
     <p class="note">Three phases: plan it, design it, then build and ship it. Click a step to jump to it.</p>
     <nav class="route" aria-label="Steps">
-      <ol style="--n: 9">
+      <ol style="--n: 10">
         <li class="phase-build"><a href="#s01"><span class="n">01</span><span class="dot"></span>Side session</a></li>
         <li class="phase-build"><a href="#s02"><span class="n">02</span><span class="dot"></span>Outline</a></li>
         <li class="phase-refine"><a href="#s03"><span class="n">03</span><span class="dot"></span>Mock-ups</a></li>
@@ -58,6 +82,7 @@
         <li class="phase-online"><a href="#s07"><span class="n">07</span><span class="dot"></span>Build and check</a></li>
         <li class="phase-online"><a href="#s08"><span class="n">08</span><span class="dot"></span>GitHub</a></li>
         <li class="phase-online"><a href="#s09"><span class="n">09</span><span class="dot"></span>This page</a></li>
+        <li class="phase-refine"><a href="#s10"><span class="n">10</span><span class="dot"></span>Screenshots</a></li>
       </ol>
     </nav>
     <div class="phases"><span style="--c: var(--asked)">plan</span><span style="--c: var(--why)">design</span><span style="--c: var(--did)">build and ship</span></div>
@@ -124,6 +149,11 @@
           </ul>
           Opened each one in the browser pane, found two diagrams with cut-off labels, and fixed them.</div></div>
       </div>
+      <div class="shots">
+        <figure class="shot"><img src="../assets/img/teaching/mock-a.webp" alt="Mock-up A: cream lined paper, a big serif headline with a yellow highlight, and a yellow sticky note." width="1200" height="750" loading="lazy"><figcaption><b>A</b> · Field notebook</figcaption></figure>
+        <figure class="shot"><img src="../assets/img/teaching/mock-b.webp" alt="Mock-up B: dark background, a large serif headline with an orange word, and a terminal window." width="1200" height="750" loading="lazy"><figcaption><b>B</b> · Session transcript</figcaption></figure>
+      </div>
+      <figure class="shot"><img src="../assets/img/teaching/mock-c.webp" alt="Mock-up C: a huge blue number 01, a bold headline, and the steps drawn as a metro line in blue and orange." width="1200" height="750" loading="lazy"><figcaption><b>C</b> · Route map</figcaption></figure>
       <div class="careful"><span class="label">A snag</span>The browser pane would not take screenshots of files opened straight from the disk. Claude added a small local preview server to the project's settings, and checked the pages there.</div>
       <div class="why"><span class="label">Why this way</span>Same content means you compare only the style. A side-by-side page makes it one click to switch.</div>
     </div>
@@ -147,6 +177,7 @@
           </ul></div></div>
         <div class="turn"><div class="who me">me</div><div class="said">Yes, D in sage.</div></div>
       </div>
+      <figure class="shot"><img src="../assets/img/teaching/mock-d.webp" alt="Mock-up D: grid paper, a plain sans-serif title, a facts box, and a thin line of numbered steps." width="1200" height="750" loading="lazy"><figcaption><b>D</b> · Field notes. Compare it with A: the same idea, with the hype taken out.</figcaption></figure>
       <div class="why"><span class="label">Why this way</span>Words like "salesy" and "Claude-y" are enough. You don't need design terms. Claude turned them into changes to tone, colour and layout.</div>
       <div class="back"><span class="label">Looking back</span>A palette switch inside the mock-up was quicker than two more mock-ups. Next time, say the tone you want ("down to earth") in the first prompt.</div>
     </div>
@@ -248,6 +279,32 @@
     </aside>
   </article>
 
+  <article class="step" id="s10">
+    <div>
+      <div class="step-meta">Step 10 <span class="ph">· Design</span></div>
+      <h3>Add the style story and screenshots</h3>
+      <p>With two case studies live, the pages were all text. They also looked alike on the home page.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Maybe talk about the style, and show some screenshots of how things changed. Only if it helps. It might help tell the case studies apart. This case study will grow as we talk, so keep it up to date as we go.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Decided it would help, and added:
+          <ul>
+            <li>a style section to each case study: the book cover next to the finished site for case study 1, and the colours and fonts for this one</li>
+            <li>screenshots in the steps: the three gallery views, a work page, the A/B page, the phone view, and the four mock-ups</li>
+            <li>a small picture on each home page card</li>
+            <li>this step, so the page keeps up with the work</li>
+          </ul>
+          It took the screenshots with Chrome running without a window, so they are all the same size, and shrank them to small web images. It skipped the client's contact page, because that page shows his phone number.</div></div>
+      </div>
+      <div class="careful"><span class="label">Hidden data in photos</span>The book cover photo came from an iPhone. Phone photos carry hidden data, such as the camera model, and often the place it was taken. The tool that shrank the images removes all of that. Claude checked the web copy, and it has none.</div>
+      <div class="why"><span class="label">Why this way</span>The case studies are about websites, so pictures of the websites are the clearest proof. A picture on each card makes them easy to tell apart.</div>
+      <div class="back"><span class="label">Looking back</span>We could only capture the finished portfolio site, not its early versions. Next time, take a screenshot at each big step as you go.</div>
+    </div>
+    <aside class="margin">
+      <p>"Only if it helps" is a good phrase. It lets Claude say no.</p>
+      <p>A request like "keep this up to date as we go" carries on to later steps too.</p>
+    </aside>
+  </article>
+
   <section aria-labelledby="h-same">
     <h2 id="h-same">What carried over from case study 1</h2>
     <div class="grid3">
@@ -267,6 +324,7 @@
         <li>Give the tone in the first prompt. "Down to earth, not salesy" would have saved one round of mock-ups.</li>
         <li>Decide public or private at the start, so the brief can say it.</li>
         <li>Ask for a fact check of the draft against the record as a separate step, not as an afterthought.</li>
+        <li>Take screenshots as you go, so you can show how the site changed.</li>
       </ul>
     </div>
   </section>
