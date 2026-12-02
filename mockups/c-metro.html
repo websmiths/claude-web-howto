@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock C – Route map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f1;
+    --ink: #111111;
+    --mute: #6a6760;
+    --line: #dedbd2;
+    --blue: #2340e8;   /* your prompt */
+    --orange: #ff5a1f; /* lesson */
+    --green: #0f9d6b;  /* claude did */
+    --yellow: #ffd23f; /* careful */
+    --white: #ffffff;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 400 18px/1.62 "Literata", Georgia, serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 32px; }
+  .g { font-family: "Bricolage Grotesque", system-ui, sans-serif; }
+  .mono { font-family: "DM Mono", ui-monospace, monospace; }
+
+  .top { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; font: 600 15px "Bricolage Grotesque", sans-serif; }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo i { width: 22px; height: 22px; border-radius: 50%; border: 5px solid var(--blue); display: inline-block; }
+  .top nav a { color: var(--ink); text-decoration: none; margin-left: 26px; padding-bottom: 3px; border-bottom: 3px solid transparent; }
+  .top nav a:hover { border-color: var(--orange); }
+
+  /* hero */
+  .hero { padding: 56px 0 30px; display: grid; grid-template-columns: auto 1fr; gap: 0 36px; }
+  .bignum { font: 800 clamp(120px, 20vw, 260px)/.78 "Bricolage Grotesque", sans-serif; letter-spacing: -.06em; color: var(--blue); grid-row: span 2; }
+  .tag { font: 500 13px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .14em; color: var(--mute); padding-top: 14px; }
+  h1 { font: 800 clamp(40px, 5.6vw, 76px)/.95 "Bricolage Grotesque", sans-serif; letter-spacing: -.035em; margin: 10px 0 18px; font-variation-settings: "opsz" 96; }
+  .lede { font-size: 21px; color: #333; max-width: 33em; margin: 0; }
+  @media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .bignum { grid-row: auto; font-size: 120px; } }
+
+  /* legend */
+  .legend { display: flex; flex-wrap: wrap; gap: 10px 22px; padding: 22px 0; margin-top: 26px; border-top: 2px solid var(--ink); font: 500 13px "DM Mono", monospace; }
+  .legend span { display: inline-flex; align-items: center; gap: 8px; }
+  .legend span::before { content: ""; width: 14px; height: 14px; border-radius: 3px; background: var(--c); }
+
+  /* route map */
+  .route { position: relative; padding: 36px 0 10px; overflow-x: auto; }
+  .route svg { display: block; min-width: 980px; width: 100%; height: auto; }
+  .route text { font-family: "Bricolage Grotesque", sans-serif; }
+
+  h2 { font: 800 46px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.03em; margin: 0 0 10px; }
+  .sub { color: var(--mute); margin: 0 0 34px; }
+  section { padding: 70px 0; border-top: 2px solid var(--ink); }
+
+  /* station (step) */
+  .station { display: grid; grid-template-columns: 120px 1fr 1fr; gap: 34px; padding: 44px 0; border-top: 1px solid var(--line); }
+  .station:first-of-type { border-top: 0; padding-top: 0; }
+  .stop { position: relative; }
+  .stop .dot { width: 70px; height: 70px; border-radius: 50%; border: 9px solid var(--blue); background: var(--white); display: grid; place-items: center; font: 800 24px "Bricolage Grotesque", sans-serif; }
+  .stop .zone { margin-top: 10px; font: 500 12px "DM Mono", monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); }
+  .station h3 { font: 800 34px/1.02 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; margin: 0 0 14px; }
+  .station p { margin: 0 0 16px; }
+  .bubble { background: var(--blue); color: var(--white); padding: 20px 22px; border-radius: 18px 18px 18px 4px; font: 400 21px/1.4 "Literata", serif; font-style: italic; margin-bottom: 14px; }
+  .bubble small { display: block; font: 500 11px "DM Mono", monospace; font-style: normal; letter-spacing: .14em; text-transform: uppercase; opacity: .75; margin-bottom: 8px; }
+  .did { border-left: 5px solid var(--green); padding: 4px 0 4px 16px; font-size: 16.5px; }
+  .did small, .lesson small { display: block; font: 500 11px "DM Mono", monospace; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+  .did small { color: var(--green); }
+  .careful { margin-top: 14px; background: var(--yellow); padding: 12px 16px; font: 500 14px/1.5 "DM Mono", monospace; position: relative; }
+  .careful::before { content: ""; position: absolute; left: 0; right: 0; top: -8px; height: 8px; background: repeating-linear-gradient(-45deg, var(--ink) 0 8px, var(--yellow) 8px 16px); }
+  .lesson { background: var(--orange); color: var(--white); padding: 22px; font: 700 22px/1.25 "Bricolage Grotesque", sans-serif; letter-spacing: -.01em; }
+  .lesson small { color: rgba(255,255,255,.85); }
+  @media (max-width: 900px) { .station { grid-template-columns: 1fr; gap: 18px; } .stop { display: flex; align-items: center; gap: 16px; } .stop .zone { margin: 0; } }
+
+  /* loop */
+  .loop { display: grid; grid-template-columns: 420px 1fr; gap: 50px; align-items: center; }
+  .loop svg { width: 100%; height: auto; }
+  .loop dl { margin: 0; display: grid; gap: 18px; }
+  .loop dt { font: 800 22px "Bricolage Grotesque", sans-serif; }
+  .loop dd { margin: 2px 0 0; color: #333; }
+  @media (max-width: 900px) { .loop { grid-template-columns: 1fr; } .loop svg { max-width: 380px; } }
+
+  /* glossary as tickets */
+  .tickets { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+  .ticket { background: var(--white); border-radius: 10px; padding: 22px 24px; position: relative; border: 2px solid var(--ink); }
+  .ticket::after { content: ""; position: absolute; right: 78px; top: -2px; bottom: -2px; border-left: 2px dashed var(--line); }
+  .ticket .w { font: 800 30px/1 "Bricolage Grotesque", sans-serif; letter-spacing: -.02em; }
+  .ticket .s { font: 500 13px "DM Mono", monospace; color: var(--blue); margin: 8px 0 10px; padding-right: 70px; }
+  .ticket p { margin: 0; font-size: 16px; padding-right: 70px; }
+  .ticket .code { position: absolute; right: 18px; top: 22px; font: 500 12px "DM Mono", monospace; writing-mode: vertical-rl; color: var(--mute); letter-spacing: .12em; }
+
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 2px solid var(--ink); }
+  .rules div { padding: 24px; border-right: 2px solid var(--ink); }
+  .rules div:last-child { border-right: 0; }
+  .rules b { display: block; font: 800 60px/1 "Bricolage Grotesque", sans-serif; color: var(--orange); margin-bottom: 8px; }
+  .rules p { margin: 0; font-size: 17px; }
+  @media (max-width: 760px) { .rules { grid-template-columns: 1fr; } .rules div { border-right: 0; border-bottom: 2px solid var(--ink); } .rules div:last-child { border-bottom: 0; } }
+
+  footer { padding: 34px 0 70px; border-top: 2px solid var(--ink); font: 500 14px "DM Mono", monospace; color: var(--mute); display: flex; justify-content: space-between; }
+  .mockbar { position: fixed; right: 14px; bottom: 14px; font: 500 12px/1 "DM Mono", monospace; background: var(--ink); color: var(--bg); padding: 10px 12px; border-radius: 4px; z-index: 9; }
+  .mockbar a { color: var(--yellow); }
+  @media print { .mockbar, .top { display: none; } body { background: #fff; } .route svg { min-width: 0; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <span class="logo"><i></i>Built with Claude</span>
+    <nav><a href="#">Case studies</a><a href="#">Toolkit</a></nav>
+  </div>
+
+  <header class="hero">
+    <div class="bignum">01</div>
+    <div class="tag">Case study · Portfolio site · 13 stops</div>
+    <div>
+      <h1>From art folder to live website.</h1>
+      <p class="lede">The route we took to build Soren Carlbergg's portfolio site with Claude Code. Each stop shows what I asked, what Claude did, and what to remember.</p>
+    </div>
+  </header>
+
+  <div class="legend">
+    <span style="--c: var(--blue)">What I asked</span>
+    <span style="--c: var(--green)">What Claude did</span>
+    <span style="--c: var(--orange)">The lesson</span>
+    <span style="--c: var(--yellow)">Be careful here</span>
+  </div>
+
+  <div class="route" aria-label="Route map of the 13 steps">
+    <svg viewBox="0 0 1100 250">
+      <!-- line: build (blue) then launch (green) then refine loop (orange) -->
+      <path d="M40 70 H 330 Q 360 70 360 100 V 150 Q 360 180 390 180 H 640" fill="none" stroke="#2340e8" stroke-width="12" stroke-linecap="round"/>
+      <path d="M640 180 H 700 Q 730 180 730 150 V 100 Q 730 70 760 70 H 1060" fill="none" stroke="#ff5a1f" stroke-width="12" stroke-linecap="round"/>
+      <g fill="#fff" stroke="#111" stroke-width="4">
+        <circle cx="40" cy="70" r="12"/><circle cx="135" cy="70" r="12"/><circle cx="230" cy="70" r="12"/>
+        <circle cx="325" cy="70" r="17" stroke="#ff5a1f" stroke-width="6"/>
+        <circle cx="420" cy="180" r="12"/><circle cx="500" cy="180" r="12"/><circle cx="580" cy="180" r="12"/>
+        <circle cx="660" cy="180" r="12"/><circle cx="790" cy="70" r="12"/><circle cx="855" cy="70" r="12"/>
+        <circle cx="920" cy="70" r="12"/><circle cx="985" cy="70" r="12"/><circle cx="1050" cy="70" r="12"/>
+      </g>
+      <g font-size="15" font-weight="700" fill="#111">
+        <text x="40" y="36" text-anchor="middle">Brief</text>
+        <text x="135" y="36" text-anchor="middle">Research</text>
+        <text x="230" y="36" text-anchor="middle">First build</text>
+        <text x="325" y="30" text-anchor="middle" fill="#ff5a1f">Go online</text>
+        <text x="420" y="222" text-anchor="middle">Domain</text>
+        <text x="500" y="222" text-anchor="middle">Contact</text>
+        <text x="580" y="222" text-anchor="middle">Questions</text>
+        <text x="660" y="222" text-anchor="middle">Polish</text>
+        <text x="790" y="36" text-anchor="middle">Review</text>
+        <text x="855" y="112" text-anchor="middle">A/B</text>
+        <text x="920" y="36" text-anchor="middle">Phones</text>
+        <text x="985" y="112" text-anchor="middle">Full screen</text>
+        <text x="1050" y="36" text-anchor="middle">Cache</text>
+      </g>
+      <g font-size="12" font-family="DM Mono, monospace" fill="#6a6760" letter-spacing="1.5">
+        <text x="40" y="112">BUILD LINE</text>
+        <text x="420" y="150">LAUNCH</text>
+        <text x="900" y="150">REFINE LINE</text>
+      </g>
+    </svg>
+  </div>
+
+  <section>
+    <h2>Two stops, up close</h2>
+    <p class="sub">The real page has all 13. These two show the pattern.</p>
+
+    <article class="station">
+      <div class="stop"><div class="dot">04</div><div class="zone">Build line</div></div>
+      <div>
+        <h3>Go online with GitHub Pages</h3>
+        <p>The site ran on my laptop. GitHub Pages hosts simple sites for free, so we used it.</p>
+        <div class="did"><small>What Claude did</small>Made the repo with the <code class="mono">gh</code> tool, pushed the code, then stopped to ask. Free Pages needs the repo to be public.</div>
+        <div class="careful">Public = anyone can read every file in the repo.</div>
+      </div>
+      <div>
+        <div class="bubble"><small>What I asked</small>Turn on Pages. … Yes, make it public.</div>
+        <div class="lesson"><small>Lesson</small>Claude asks before risky moves. Read the question before you say yes.</div>
+      </div>
+    </article>
+
+    <article class="station">
+      <div class="stop"><div class="dot" style="border-color: var(--orange)">09</div><div class="zone">Refine line</div></div>
+      <div>
+        <h3>A review team that only reports</h3>
+        <p>It looked done to me. I wanted fresh eyes before calling it finished.</p>
+        <div class="did"><small>What Claude did</small>Sent four helpers at once: accessibility, speed, looks in a real browser, and code bugs. They found 10 real bugs plus some nice-to-haves.</div>
+      </div>
+      <div>
+        <div class="bubble"><small>What I asked</small>Make some agents and do a design review. Don't change anything, just report back.</div>
+        <div class="lesson"><small>Lesson</small>"Report only" first. Then you choose what gets fixed.</div>
+      </div>
+    </article>
+  </section>
+
+  <section>
+    <h2>The circle line</h2>
+    <p class="sub">After launch, you ride this loop until it feels right.</p>
+    <div class="loop">
+      <svg viewBox="-50 0 520 380" aria-label="Loop: ask, mock-up, compare, decide, fix, check">
+        <circle cx="210" cy="190" r="140" fill="none" stroke="#ff5a1f" stroke-width="14"/>
+        <g fill="#fff" stroke="#111" stroke-width="4">
+          <circle cx="210" cy="50" r="13"/><circle cx="331" cy="120" r="13"/><circle cx="331" cy="260" r="13"/>
+          <circle cx="210" cy="330" r="13"/><circle cx="89" cy="260" r="13"/><circle cx="89" cy="120" r="13"/>
+        </g>
+        <g font-family="Bricolage Grotesque, sans-serif" font-weight="700" font-size="17" fill="#111">
+          <text x="210" y="24" text-anchor="middle">Ask</text>
+          <text x="352" y="114">Mock-up</text>
+          <text x="352" y="266">Compare A/B</text>
+          <text x="210" y="366" text-anchor="middle">Decide</text>
+          <text x="68" y="266" text-anchor="end">Fix</text>
+          <text x="68" y="114" text-anchor="end">Check</text>
+        </g>
+        <text x="210" y="184" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="40" fill="#2340e8">repeat</text>
+        <text x="210" y="212" text-anchor="middle" font-family="DM Mono, monospace" font-size="13" fill="#6a6760">every 10 to 30 min</text>
+      </svg>
+      <dl>
+        <div><dt>Mock-ups</dt><dd>Not sure? Ask for A next to B on one page and pick.</dd></div>
+        <div><dt>Client questions</dt><dd>Keep one list. Send the link. Apply all answers in one go.</dd></div>
+        <div><dt>Review team</dt><dd>Near the end, a few helpers look for bugs. Report only.</dd></div>
+        <div><dt>Check live</dt><dd>Open it on a real phone. The laptop hides problems.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>Words you will meet</h2>
+    <p class="sub">The full list is on the Toolkit page.</p>
+    <div class="tickets">
+      <div class="ticket"><div class="w">DNS</div><div class="s">the internet's phone book</div><p>Turns a name into the address of the computer that holds the site.</p><span class="code">TOOLKIT · 04</span></div>
+      <div class="ticket"><div class="w">git push</div><div class="s">send my saves to GitHub</div><p>Here, each push also makes the site go live in about a minute.</p><span class="code">TOOLKIT · 02</span></div>
+      <div class="ticket"><div class="w">gh</div><div class="s">GitHub, from the Terminal</div><p>Claude uses it to make repos and turn on Pages for you.</p><span class="code">TOOLKIT · 03</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Three rules</h2>
+    <p class="sub">We kept these the whole way.</p>
+    <div class="rules">
+      <div><b>1</b><p>Say yes to risky actions yourself: force push, make public, delete.</p></div>
+      <div><b>2</b><p>Check it in a real browser and on a phone before you say done.</p></div>
+      <div><b>3</b><p>No secrets in a public repo: no keys, passwords or private emails.</p></div>
+    </div>
+  </section>
+
+  <footer><span>Next stop: case study 02</span><span>Built with Claude</span></footer>
+</div>
+<div class="mockbar">Mock C · Route map · <a href="index.html">all mocks</a></div>
+</body>
+</html>

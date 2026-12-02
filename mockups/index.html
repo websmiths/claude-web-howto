@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Style mock-ups</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #eee; color: #111; }
+  header { padding: 20px 24px; }
+  h1 { margin: 0 0 4px; font-size: 22px; }
+  p { margin: 0; color: #555; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; padding: 0 24px 24px; }
+  .grid a { display: block; color: inherit; text-decoration: none; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+  .grid a:hover { box-shadow: 0 4px 20px rgba(0,0,0,.18); }
+  .frame { height: 70vh; overflow: hidden; position: relative; }
+  iframe { width: 250%; height: 250%; border: 0; transform: scale(.4); transform-origin: 0 0; pointer-events: none; }
+  .cap { padding: 12px 14px; }
+  .cap b { display: block; }
+  .cap span { color: #666; font-size: 14px; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Four styles, same content</h1>
+  <p>Click one to open it full size.</p>
+</header>
+<div class="grid">
+  <a href="d-fieldnotes.html"><div class="frame"><iframe src="d-fieldnotes.html" tabindex="-1" loading="lazy"></iframe></div><div class="cap"><b>D · Field notes (new)</b><span>A, made calmer. Grid paper, sage or slate palette. Route line from C, chat turns from B. "What we did and why" tone.</span></div></a>
+  <a href="a-notebook.html"><div class="frame"><iframe src="a-notebook.html" tabindex="-1" loading="lazy"></iframe></div><div class="cap"><b>A · Field notebook</b><span>Warm paper, margin notes, taped prompt cards. Friendly and hands-on.</span></div></a>
+  <a href="b-transcript.html"><div class="frame"><iframe src="b-transcript.html" tabindex="-1" loading="lazy"></iframe></div><div class="cap"><b>B · Session transcript</b><span>Dark, terminal feel. Steps read as a chat. A git-style timeline.</span></div></a>
+  <a href="c-metro.html"><div class="frame"><iframe src="c-metro.html" tabindex="-1" loading="lazy"></iframe></div><div class="cap"><b>C · Route map</b><span>Bold editorial. The 13 steps as a metro line. Colour codes for prompt, action, lesson.</span></div></a>
+</div>
+</body>
+</html>

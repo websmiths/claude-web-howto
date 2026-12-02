@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolkit – Website notes</title>
+<meta name="description" content="What to know before you build a website with Claude Code: the Terminal, Git, GitHub, DNS and hosting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Kalam&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="index.html">Website notes</a>
+    <nav aria-label="Main"><a href="index.html">Case studies</a><a href="toolkit.html" aria-current="page">Toolkit</a></nav>
+  </header>
+
+  <main id="main">
+  <div class="head solo">
+    <div>
+      <div class="crumb">Toolkit</div>
+      <h1>What to know first</h1>
+      <p class="lede">The parts every case study uses. You do not need to master them. You need to know what each one is for, so you can follow what Claude does and answer its questions.</p>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-toc">
+    <h2 id="h-toc">On this page</h2>
+    <ol class="toc">
+      <li><a href="#claude">Claude Code</a></li>
+      <li><a href="#terminal">The Terminal</a></li>
+      <li><a href="#node">Node and npm</a></li>
+      <li><a href="#git">Git</a></li>
+      <li><a href="#github">GitHub and the <code>gh</code> tool</a></li>
+      <li><a href="#hosting">Hosting and deploy</a></li>
+      <li><a href="#dns">Domains and DNS</a></li>
+      <li><a href="#forms">Forms without a server</a></li>
+      <li><a href="#secrets">Secrets and privacy</a></li>
+    </ol>
+  </section>
+
+  <article class="topic" id="claude">
+    <div>
+      <h2>Claude Code</h2>
+      <p class="plainline">A helper that can read, write and run things in one folder on your computer.</p>
+      <div class="prose">
+        <p>You talk to it in plain words. It reads the files, writes code, runs commands, and opens pages in a browser to check its work. We used it in the Code tab of the Claude desktop app. It also runs in the Terminal.</p>
+        <h3>Start it in a folder</h3>
+        <p>Claude works inside the folder you open. Make one folder per project. In the desktop app, pick the folder when you start a session. In the Terminal:</p>
+<pre><code>cd ~/Projects/my-site
+claude</code></pre>
+        <h3>Things you will see</h3>
+        <ul>
+          <li><b>Permission prompts.</b> Before some actions, Claude asks. Read them. Say no if you are not sure, and ask why.</li>
+          <li><b>Questions with options.</b> For a real choice, Claude gives two options and its pick. You decide.</li>
+          <li><b>The browser pane.</b> Claude can open your site in a browser inside the app and check it at computer and phone sizes.</li>
+          <li><b>Subagents.</b> Claude can start helpers that work side by side, for research or reviews. They cost more of your usage.</li>
+          <li><b>Memory.</b> Claude can save a rule for later sessions, like "never put a client's email on a public site".</li>
+          <li><b>Long sessions.</b> When a chat gets very long, Claude sums up the earlier part and carries on. Nothing is lost from your files.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>You can paste screenshots into the chat. Claude can read them.</p>
+      <p>"Just a question" gets an answer, not a change.</p>
+    </aside>
+  </article>
+
+  <article class="topic" id="terminal">
+    <div>
+      <h2>The Terminal</h2>
+      <p class="plainline">Typing commands to your computer, instead of clicking.</p>
+      <div class="prose">
+        <p>On a Mac it is the app called Terminal. Claude runs most commands for you, but it helps to know the few it uses most.</p>
+        <div class="table-scroll">
+        <table class="plain">
+          <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><th><code>pwd</code></th><td>Shows which folder you are in.</td></tr>
+            <tr><th><code>ls</code></th><td>Lists the files in this folder.</td></tr>
+            <tr><th><code>cd my-site</code></th><td>Goes into a folder. <code>cd ..</code> goes back up one.</td></tr>
+            <tr><th><code>mkdir my-site</code></th><td>Makes a new folder.</td></tr>
+            <tr><th>Ctrl + C</th><td>Stops the command that is running, like a local preview server.</td></tr>
+            <tr><th>Tab</th><td>Finishes a file or folder name for you.</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>Folder names with spaces need quotes: <code>cd "Soren's Web"</code></p>
+    </aside>
+  </article>
+
+  <article class="topic" id="node">
+    <div>
+      <h2>Node and npm</h2>
+      <p class="plainline">Node runs small programs. npm installs the parts they need.</p>
+      <div class="prose">
+        <p>Many website projects use Node to build the pages and to run a local preview. The project lists its commands in a file called <code>package.json</code>.</p>
+<pre><code>npm install      <span class="c"># get the parts the project needs (once)</span>
+npm run dev      <span class="c"># build the site and show it at a local address</span>
+npm run build    <span class="c"># build the final files</span></code></pre>
+        <p>A local address looks like <code>http://localhost:4321</code>. Only your own computer can see it.</p>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>Install Node once from nodejs.org, or ask Claude how.</p>
+    </aside>
+  </article>
+
+  <article class="topic" id="git">
+    <div>
+      <h2>Git</h2>
+      <p class="plainline">Save points for your project, with notes.</p>
+      <div class="prose">
+        <p>Git keeps every version of every file. Each save point is a <b>commit</b>, with a short note about what changed. A folder that Git tracks is a <b>repository</b> (repo).</p>
+<pre><code>git status                    <span class="c"># what changed since the last commit</span>
+git add .                     <span class="c"># pick all the changes</span>
+git commit -m "Fix the menu"  <span class="c"># make a save point</span>
+git push                      <span class="c"># send it to GitHub</span></code></pre>
+        <ul>
+          <li><b>Branch:</b> a side copy of the project. Try an idea there, then merge it in or throw it away.</li>
+          <li><b>History:</b> every old commit is kept. If a private detail was ever committed, it stays in the history.</li>
+          <li><b>Force push:</b> replaces the history on GitHub with yours. Old versions disappear. Only do it with a clear reason.</li>
+          <li><b>.gitignore:</b> a list of files Git should never save, like large originals or private notes.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>Claude writes the commit notes. You can ask it to commit only when you say so.</p>
+    </aside>
+  </article>
+
+  <article class="topic" id="github">
+    <div>
+      <h2>GitHub and the <code>gh</code> tool</h2>
+      <p class="plainline">A website that keeps your repos online.</p>
+      <div class="prose">
+        <p>GitHub keeps a copy of your repo, so it is backed up and can be shared. It can also build and host a website from it (see Hosting).</p>
+        <ul>
+          <li><b>Private repo:</b> only you, and people you invite, can see it.</li>
+          <li><b>Public repo:</b> anyone can see every file and its whole history.</li>
+        </ul>
+        <p><code>gh</code> is GitHub's own command tool. With it, Claude can make repos and change settings for you. Sign in once:</p>
+<pre><code>gh auth login        <span class="c"># sign in (once)</span>
+gh repo create       <span class="c"># make a new repo</span>
+gh repo view --web   <span class="c"># open the repo in your browser</span></code></pre>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>A GitHub account is free.</p>
+      <p>You can send someone a link to one file, like a questions list. They do not need an account to read it in a public repo.</p>
+    </aside>
+  </article>
+
+  <article class="topic" id="hosting">
+    <div>
+      <h2>Hosting and deploy</h2>
+      <p class="plainline">Hosting = where the site lives. Deploy = putting a new version there.</p>
+      <div class="prose">
+        <p>A <b>static site</b> is plain files: HTML, CSS, images. Static sites are the cheapest and simplest to host. Many hosts can also deploy by themselves each time you push to GitHub.</p>
+        <div class="table-scroll">
+        <table class="plain">
+          <thead><tr><th>Host</th><th>Cost</th><th>Good for</th><th>Watch out</th></tr></thead>
+          <tbody>
+            <tr><th>GitHub Pages</th><td>Free</td><td>Static sites already on GitHub. Custom domain and HTTPS included.</td><td>On a free account the repo must be public.</td></tr>
+            <tr><th>Netlify</th><td>Free tier</td><td>Static sites from a private repo. Has built-in forms.</td><td>Needs its own account.</td></tr>
+            <tr><th>Cloudflare Pages</th><td>Free tier</td><td>Static sites from a private repo. Fast worldwide.</td><td>Needs its own account.</td></tr>
+            <tr><th>Wix, Squarespace</th><td>Monthly plan</td><td>Clients who want to edit with drag and drop.</td><td>Can't take files you built. You rebuild in their editor.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>Check the prices yourself before you choose. They change.</p>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>Where you <i>buy</i> a domain and where you <i>host</i> a site can be two different places.</p>
+    </aside>
+  </article>
+
+  <article class="topic" id="dns">
+    <div>
+      <h2>Domains and DNS</h2>
+      <p class="plainline">The internet's phone book.</p>
+      <div class="prose">
+        <p>A domain (like <code>example.com</code>) is bought from a <b>registrar</b>, such as Wix, GoDaddy or Namecheap. DNS records at the registrar say which computer holds the site.</p>
+        <div class="table-scroll">
+        <table class="plain">
+          <thead><tr><th>Record</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><th>A</th><td>Points the bare domain (<code>example.com</code>) to a server's number address. GitHub Pages uses four of them.</td></tr>
+            <tr><th>CNAME</th><td>Points one name to another name, for example <code>www</code> to <code>your-account.github.io</code>.</td></tr>
+            <tr><th>TXT</th><td>A note that proves you own the domain.</td></tr>
+            <tr><th>TTL</th><td>How long other computers keep the old answer. Changes can take minutes to hours to reach everyone.</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>For GitHub Pages, the four A record addresses are in GitHub's own help pages. Claude can look them up and check them for you.</p>
+        <p><b>The order matters:</b> add the records at the registrar first. Then set the domain on the host, then turn on HTTPS (the padlock).</p>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>Claude can't log in to your registrar. Send a screenshot of the DNS screen and ask "this one?"</p>
+    </aside>
+  </article>
+
+  <article class="topic" id="forms">
+    <div>
+      <h2>Forms without a server</h2>
+      <p class="plainline">A contact form on a site that is only plain files.</p>
+      <div class="prose">
+        <p>A static site can't send email by itself. A form service does it for you: the form sends the message to the service, and the service forwards it to an inbox. We used Web3Forms. Netlify Forms and Formspree work the same way.</p>
+        <ul>
+          <li>The service gives you an <b>access key</b>. You put it in the site.</li>
+          <li>Make a test key with your own inbox first. Then switch it to the client's.</li>
+          <li>A form keeps the client's email address off the site, so robots can't collect it for spam.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>Most free plans allow a few hundred messages a month. Enough for a portfolio.</p>
+    </aside>
+  </article>
+
+  <article class="topic" id="secrets">
+    <div>
+      <h2>Secrets and privacy</h2>
+      <p class="plainline">If the repo is public, the whole world can read it.</p>
+      <div class="prose">
+        <ul>
+          <li><b>Never commit:</b> passwords, private keys and tokens, or other people's email addresses and phone numbers unless they asked for them to be shown.</li>
+          <li><b>Before you make a repo public,</b> ask Claude to search it, and its history, for private details.</li>
+          <li><b>If something slipped in,</b> removing it from the history needs a force push. Ask Claude to explain the steps first.</li>
+          <li><b>Keep private notes and large originals</b> out of Git with <code>.gitignore</code>.</li>
+        </ul>
+      </div>
+    </div>
+    <aside class="margin">
+      <p>Ask: "Is there anything private in this repo, including its history?"</p>
+    </aside>
+  </article>
+
+  <nav class="pager" aria-label="More">
+    <a href="index.html">← Case studies</a>
+    <a href="cases/portfolio-site.html">Case study 1 →</a>
+  </nav>
+  </main>
+
+  <footer>Website notes · Toolkit</footer>
+</div>
+</body>
+</html>

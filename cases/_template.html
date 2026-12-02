@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- TEMPLATE: copy this file to cases/<short-name>.html, then replace every CAPITALS word. -->
+<title>Case study N: TITLE – Website notes</title>
+<meta name="description" content="ONE SENTENCE ABOUT THE PROJECT.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Kalam&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">Website notes</a>
+    <nav aria-label="Main"><a href="../index.html" aria-current="page">Case studies</a><a href="../toolkit.html">Toolkit</a></nav>
+  </header>
+
+  <main id="main">
+  <div class="head">
+    <div>
+      <div class="crumb"><a href="../index.html">Case studies</a> / N</div>
+      <h1>TITLE</h1>
+      <p class="lede">WHAT THE PROJECT WAS, IN ONE OR TWO SENTENCES.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Result</dt><dd>WHAT YOU ENDED UP WITH</dd></div>
+      <div><dt>Time</dt><dd>ABOUT HOW LONG</dd></div>
+      <div><dt>Prompts</dt><dd>HOW MANY</dd></div>
+      <div><dt>Rounds</dt><dd>COMMITS, REVIEWS, MOCK-UPS</dd></div>
+      <div><dt>Cost</dt><dd>WHAT IT COST</dd></div>
+      <div><dt>Tools</dt><dd>WHAT YOU USED</dd></div>
+    </dl>
+  </div>
+
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">The steps</h2>
+    <p class="note">Click a step to jump to it.</p>
+    <nav class="route" aria-label="Steps">
+      <!-- Set --n to the number of steps. Phase classes: phase-build, phase-online, phase-refine. -->
+      <ol style="--n: 3">
+        <li class="phase-build"><a href="#s01"><span class="n">01</span><span class="dot"></span>SHORT NAME</a></li>
+        <li class="phase-online"><a href="#s02"><span class="n">02</span><span class="dot"></span>SHORT NAME</a></li>
+        <li class="phase-refine"><a href="#s03"><span class="n">03</span><span class="dot"></span>SHORT NAME</a></li>
+      </ol>
+    </nav>
+    <div class="phases"><span style="--c: var(--asked)">build</span><span style="--c: var(--did)">online</span><span style="--c: var(--why)">refine</span></div>
+  </section>
+
+  <!-- Copy this whole <article> once per step. Change the id (s01, s02, ...). -->
+  <article class="step" id="s01">
+    <div>
+      <div class="step-meta">Step 01 <span class="ph">· Build</span></div>
+      <h3>STEP TITLE</h3>
+      <p>WHAT WE WERE TRYING TO DO.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">WHAT I ASKED, SHORTENED.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>WHAT CLAUDE DID.
+          <!-- Optional: when Claude stopped to ask first -->
+          <div class="ask"><span class="label">Needs your OK</span>WHAT IT ASKED.</div></div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>THE REASON.</div>
+      <div class="back"><span class="label">Looking back</span>KEEP OR CHANGE NEXT TIME.</div>
+      <!-- Optional: <div class="careful"><span class="label">Be careful</span>...</div> -->
+    </div>
+    <aside class="margin">
+      <p>A SMALL TIP OR A PLAIN-WORD MEANING.</p>
+    </aside>
+  </article>
+
+  <section aria-labelledby="h-rules">
+    <h2 id="h-rules">What we would do differently</h2>
+    <div class="prose">
+      <ul>
+        <li>ONE LESSON.</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="More">
+    <a href="../index.html">← All case studies</a>
+    <a href="../toolkit.html">The Toolkit →</a>
+  </nav>
+  </main>
+
+  <footer>Website notes · Case study N</footer>
+</div>
+</body>
+</html>

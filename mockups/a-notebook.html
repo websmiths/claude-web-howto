@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock A – Field notebook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,400..800,100&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Kalam:wght@400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f3eee2;
+    --paper-2: #ebe4d3;
+    --ink: #1f1c17;
+    --ink-soft: #5b5447;
+    --rule: #d9cfb9;
+    --red: #c4432a;
+    --blue: #2d5a8c;
+    --hi: #ffe36e;
+    --card: #fffdf7;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      linear-gradient(90deg, transparent 63px, rgba(196,67,42,.22) 63px, rgba(196,67,42,.22) 65px, transparent 65px),
+      repeating-linear-gradient(180deg, transparent 0 31px, rgba(45,90,140,.09) 31px 32px),
+      var(--paper);
+    color: var(--ink);
+    font: 400 19px/1.6 "Newsreader", Georgia, serif;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px 0 96px; }
+  @media (max-width: 720px) {
+    body { background: repeating-linear-gradient(180deg, transparent 0 31px, rgba(45,90,140,.08) 31px 32px), var(--paper); }
+    .wrap { padding: 0 20px; }
+  }
+
+  /* top bar */
+  .top { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0 8px; font: 600 14px/1 "JetBrains Mono", monospace; letter-spacing: .02em; }
+  .top a { color: var(--ink); text-decoration: none; margin-left: 22px; }
+  .top a:hover { text-decoration: underline wavy var(--red); text-underline-offset: 5px; }
+  .brand { font: 700 20px/1 "Fraunces", serif; font-variation-settings: "SOFT" 100; }
+  .brand span { color: var(--red); }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: end; }
+  .kicker { font: 600 13px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--red); }
+  h1 { font: 800 clamp(44px, 7vw, 84px)/.98 "Fraunces", serif; font-variation-settings: "SOFT" 100, "opsz" 144; letter-spacing: -.02em; margin: 14px 0 22px; }
+  h1 mark { background: linear-gradient(180deg, transparent 55%, var(--hi) 55%, var(--hi) 92%, transparent 92%); color: inherit; padding: 0 .08em; }
+  .lede { font-size: 22px; color: var(--ink-soft); max-width: 34em; margin: 0; }
+  .sticky-note {
+    background: var(--hi); padding: 20px 20px 24px; transform: rotate(2.2deg);
+    box-shadow: 0 1px 0 rgba(0,0,0,.05), 0 12px 24px -12px rgba(60,40,0,.35);
+    font: 400 20px/1.35 "Kalam", cursive;
+  }
+  .sticky-note b { display: block; font: 600 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; margin-bottom: 10px; }
+  .sticky-note ul { margin: 0; padding-left: 18px; }
+  @media (max-width: 720px) { .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; } .sticky-note { max-width: 280px; } }
+
+  h2 { font: 700 34px/1.1 "Fraunces", serif; font-variation-settings: "SOFT" 100; margin: 0 0 6px; }
+  .section { padding: 48px 0; border-top: 2px dashed var(--rule); }
+  .section-intro { color: var(--ink-soft); margin: 0 0 28px; }
+
+  /* contents strip */
+  .contents { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px 22px; counter-reset: s; }
+  .contents li { counter-increment: s; display: flex; gap: 10px; align-items: baseline; padding: 6px 0; border-bottom: 1px solid var(--rule); font-size: 17px; }
+  .contents li::before { content: counter(s, decimal-leading-zero); font: 600 13px/1 "JetBrains Mono", monospace; color: var(--red); }
+  .contents li.on { font-weight: 600; }
+  .contents li.on::after { content: "← you are here"; font: 400 16px/1 "Kalam", cursive; color: var(--blue); margin-left: auto; white-space: nowrap; }
+
+  /* step */
+  .step { display: grid; grid-template-columns: 1fr 230px; gap: 40px; padding: 44px 0; border-top: 2px dashed var(--rule); }
+  .step-num { font: 800 92px/.8 "Fraunces", serif; font-variation-settings: "SOFT" 100; color: transparent; -webkit-text-stroke: 1.5px var(--red); float: left; margin: 4px 20px 0 -4px; }
+  .step h3 { font: 700 30px/1.15 "Fraunces", serif; margin: 6px 0 14px; }
+  .step p { margin: 0 0 16px; }
+  .said {
+    clear: both; position: relative; background: var(--card); border: 1px solid #e3d9c3; padding: 22px 24px 18px; margin: 26px 0;
+    box-shadow: 0 10px 24px -18px rgba(40,30,10,.5); transform: rotate(-.6deg);
+  }
+  .said::before { content: ""; position: absolute; top: -10px; left: 30px; width: 84px; height: 22px; background: rgba(255,227,110,.75); transform: rotate(-3deg); }
+  .said-label { font: 600 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--blue); margin-bottom: 10px; }
+  .said q { font: 400 21px/1.45 "Newsreader", serif; font-style: italic; quotes: "“" "”"; }
+  .did { font-size: 17.5px; color: var(--ink-soft); border-left: 3px solid var(--blue); padding-left: 16px; }
+  .did b { color: var(--ink); }
+  .lesson { display: flex; gap: 14px; align-items: flex-start; background: var(--paper-2); padding: 16px 18px; border-radius: 4px; font-size: 18px; }
+  .lesson .tag { flex: none; font: 600 12px/1 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .1em; color: #fff; background: var(--red); padding: 6px 8px; border-radius: 2px; margin-top: 3px; }
+  .margin { font: 400 19px/1.35 "Kalam", cursive; color: var(--blue); padding-top: 70px; }
+  .margin p { margin: 0 0 22px; transform: rotate(-1.5deg); }
+  .margin .arrow { display: block; font-size: 26px; line-height: 1; }
+  .margin code { font: 600 14px "JetBrains Mono", monospace; background: rgba(45,90,140,.1); padding: 1px 5px; border-radius: 3px; }
+  @media (max-width: 720px) { .step { grid-template-columns: 1fr; gap: 0; } .margin { padding: 0; border-left: 3px dotted var(--blue); padding-left: 14px; } .step-num { font-size: 70px; } }
+
+  /* loop */
+  .loop { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: center; }
+  .loop svg { width: 100%; height: auto; }
+  .loop ol { margin: 0; padding-left: 22px; }
+  .loop li { margin-bottom: 10px; }
+  .loop li b { font-family: "Fraunces", serif; }
+  @media (max-width: 720px) { .loop { grid-template-columns: 1fr; } .loop svg { max-width: 320px; } }
+
+  /* explainer */
+  .explain { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+  .card { background: var(--card); border: 1px solid #e3d9c3; padding: 22px; position: relative; }
+  .card h4 { font: 700 22px/1.2 "Fraunces", serif; margin: 0 0 8px; }
+  .card .eli5 { font: 400 19px/1.35 "Kalam", cursive; color: var(--blue); margin: 0 0 10px; }
+  .card p { margin: 0; font-size: 17px; }
+  .card pre { font: 400 14px/1.5 "JetBrains Mono", monospace; background: var(--ink); color: #f3eee2; padding: 12px 14px; margin: 12px 0 0; overflow-x: auto; border-radius: 3px; }
+
+  .warn { border: 2px solid var(--red); padding: 22px 24px; margin-top: 8px; background: repeating-linear-gradient(-45deg, rgba(196,67,42,.05) 0 10px, transparent 10px 20px); }
+  .warn h4 { margin: 0 0 8px; font: 700 22px/1.2 "Fraunces", serif; color: var(--red); }
+  .warn ul { margin: 0; padding-left: 20px; }
+
+  footer { padding: 40px 0 60px; font: 400 18px "Kalam", cursive; color: var(--ink-soft); border-top: 2px dashed var(--rule); }
+  .mockbar { position: fixed; right: 14px; bottom: 14px; font: 600 12px/1 "JetBrains Mono", monospace; background: var(--ink); color: var(--paper); padding: 10px 12px; border-radius: 3px; z-index: 9; }
+  .mockbar a { color: var(--hi); }
+  @media print { .mockbar, .top { display: none; } body { background: #fff; } .said, .sticky-note, .margin p { transform: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <div class="brand">Built with Claude<span>.</span></div>
+    <div><a href="#">Case studies</a><a href="#">Toolkit</a></div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="kicker">Case study 01 · Portfolio site</div>
+      <h1>How we built an <mark>artist's website</mark> in two days</h1>
+      <p class="lede">A folder of paintings, a book cover for style, and a lot of short chats with Claude Code. Here is every step, what I asked, and what I learned.</p>
+    </div>
+    <aside class="sticky-note">
+      <b>You will need</b>
+      <ul>
+        <li>a Terminal window</li>
+        <li>a GitHub account</li>
+        <li>a domain (optional)</li>
+        <li>about 2 evenings</li>
+      </ul>
+    </aside>
+  </header>
+
+  <section class="section">
+    <h2>The 13 steps</h2>
+    <p class="section-intro">Each step is short. Read them in order the first time.</p>
+    <ol class="contents">
+      <li>The brief</li><li>Design research</li><li>First build</li><li class="on">Put it online</li>
+      <li>Custom domain</li><li>Contact form</li><li>Client questions</li><li>Polish</li>
+      <li>Review team</li><li>A/B mock-ups</li><li>Phone fixes</li><li>Full-screen view</li><li>Cache-busting</li>
+    </ol>
+  </section>
+
+  <article class="step">
+    <div>
+      <div class="step-num">04</div>
+      <div class="kicker">Step four</div>
+      <h3>Put it online with GitHub Pages</h3>
+      <p>The site worked on my computer. Now it needed a home on the internet. GitHub Pages hosts simple sites for free.</p>
+      <div class="said">
+        <div class="said-label">What I said (short version)</div>
+        <q>Yes, turn on Pages. … Yes, make it public.</q>
+      </div>
+      <p class="did"><b>What Claude did:</b> It made the GitHub repo with the <code>gh</code> tool. Then it stopped and asked. Free Pages needs a public repo, so anyone can read the code. I said yes. It turned on Pages and checked the live address.</p>
+      <div class="lesson"><span class="tag">Lesson</span><span>Claude asks before big or risky moves. Read the question. "Public" means the whole world can see every file.</span></div>
+    </div>
+    <aside class="margin">
+      <p><span class="arrow">↙</span>This is why secrets never go in the code.</p>
+      <p>Check with <code>gh repo view</code> to see if a repo is public.</p>
+    </aside>
+  </article>
+
+  <article class="step">
+    <div>
+      <div class="step-num">09</div>
+      <div class="kicker">Step nine</div>
+      <h3>Ask a review team, but only to report</h3>
+      <p>The site looked done to me. I wanted fresh eyes to find what I missed.</p>
+      <div class="said">
+        <div class="said-label">What I said (short version)</div>
+        <q>Make some agents and do a design review. Look for bugs and small wins. Don't change anything, just report back.</q>
+      </div>
+      <p class="did"><b>What Claude did:</b> It sent out four helpers at once: accessibility, speed, looks in a real browser, and code bugs. They found 10 real bugs. Then I said "fix them all".</p>
+      <div class="lesson"><span class="tag">Lesson</span><span>"Report only" first. You choose what gets fixed, so nothing changes by surprise.</span></div>
+    </div>
+    <aside class="margin">
+      <p><span class="arrow">↙</span>Helpers = "subagents". They work side by side.</p>
+      <p>Cost: more tokens. Worth it near the end.</p>
+    </aside>
+  </article>
+
+  <section class="section">
+    <h2>The loop you repeat</h2>
+    <p class="section-intro">Most of the work is not the first build. It is this loop, again and again.</p>
+    <div class="loop">
+      <svg viewBox="-60 0 460 300" aria-label="Loop: ask, see, compare, decide, fix, check">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c4432a"/></marker></defs>
+        <path d="M170 34 C 268 30, 312 96, 304 150 C 296 220, 236 268, 170 266 C 98 268, 36 220, 38 150 C 40 88, 86 38, 164 34" fill="none" stroke="#c4432a" stroke-width="2.2" stroke-dasharray="1 0" marker-end="url(#ah)"/>
+        <g font-family="Kalam, cursive" font-size="19" fill="#1f1c17" text-anchor="middle">
+          <text x="170" y="24">ask</text>
+          <text x="350" y="92">mock-up</text>
+          <text x="360" y="214">compare A/B</text>
+          <text x="170" y="292">decide</text>
+          <text x="10" y="214">fix</text>
+          <text x="-6" y="92">check live</text>
+        </g>
+        <text x="170" y="158" text-anchor="middle" font-family="Fraunces, serif" font-weight="700" font-size="26" fill="#2d5a8c">again</text>
+      </svg>
+      <ol>
+        <li><b>Ask</b> for one change, in plain words.</li>
+        <li><b>Mock-up</b> when you are not sure. Ask for A next to B.</li>
+        <li><b>Client questions</b> go in one list. Send it, get answers, apply them.</li>
+        <li><b>Review team</b> near the end. Report only.</li>
+        <li><b>Check live</b> on a real phone, not only the laptop.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Words you will meet</h2>
+    <p class="section-intro">From the Toolkit page. Each one has a simple version first.</p>
+    <div class="explain">
+      <div class="card">
+        <h4>DNS</h4>
+        <p class="eli5">The internet's phone book.</p>
+        <p>It turns a name like <i>sorencarlberggarts.com</i> into the address of the computer that holds the site.</p>
+      </div>
+      <div class="card">
+        <h4>git push</h4>
+        <p class="eli5">Send my saved changes up to GitHub.</p>
+        <pre>git add .
+git commit -m "Fix the menu"
+git push</pre>
+      </div>
+      <div class="card">
+        <h4>Deploy</h4>
+        <p class="eli5">Make the new version live.</p>
+        <p>Here, each push to GitHub makes the site update by itself in about a minute.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="warn">
+      <h4>Three rules we kept</h4>
+      <ul>
+        <li>Say yes to risky actions yourself. Never let them happen by default.</li>
+        <li>Look at it in a real browser before you call it done.</li>
+        <li>No secrets in a public repo: no passwords, keys, or private emails.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Next case study coming soon …</footer>
+</div>
+<div class="mockbar">Mock A · Notebook · <a href="index.html">all mocks</a></div>
+</body>
+</html>

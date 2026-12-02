@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study 1: A portfolio site for an artist – Website notes</title>
+<meta name="description" content="How we built an artist's portfolio website with Claude Code: each step, the prompts, and why.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Kalam&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../index.html">Website notes</a>
+    <nav aria-label="Main"><a href="../index.html" aria-current="page">Case studies</a><a href="../toolkit.html">Toolkit</a></nav>
+  </header>
+
+  <main id="main">
+  <div class="head">
+    <div>
+      <div class="crumb"><a href="../index.html">Case studies</a> / 1</div>
+      <h1>Building a portfolio site for an artist</h1>
+      <p class="lede">Notes on how we built Soren Carlbergg's website with Claude Code. What we did at each step, why we did it, and what we would keep or change next time.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Result</dt><dd><a href="https://sorencarlberggarts.com">sorencarlberggarts.com</a></dd></div>
+      <div><dt>Content</dt><dd>3 galleries, 125 works, statements, CV, contact form</dd></div>
+      <div><dt>Time</dt><dd>About one day, in short sessions</dd></div>
+      <div><dt>Prompts</dt><dd>36 typed prompts, plus a few screenshots</dd></div>
+      <div><dt>Rounds</dt><dd>21 commits, each one live. 2 rounds of client questions. 1 review by 4 agents. 1 A/B mock-up.</dd></div>
+      <div><dt>Cost</dt><dd>Hosting and form free. The domain was already paid for.</dd></div>
+      <div><dt>Tools</dt><dd>Claude Code, Node, Git, GitHub, <code>gh</code>, Wix (for DNS only)</dd></div>
+    </dl>
+  </div>
+
+  <section aria-labelledby="h-before">
+    <h2 id="h-before">Before you start</h2>
+    <p class="note">What we had at the start, and what you should know first.</p>
+    <div class="grid3">
+      <div class="card">
+        <h4>The material</h4>
+        <p>A folder of art, sorted into three sub-folders: paintings, life drawings and portraits. The file names held the title, year, medium and size.</p>
+        <p>A photo of the artist's printed book cover, his CV and two artist statements.</p>
+      </div>
+      <div class="card">
+        <h4>Accounts</h4>
+        <p>A GitHub account, with the <code>gh</code> tool signed in on the Mac. The artist's domain, already registered at Wix.</p>
+      </div>
+      <div class="card">
+        <h4>Know a little about</h4>
+        <p>The Terminal, Git, GitHub Pages and DNS. Each one is on the <a href="../toolkit.html">Toolkit</a> page. You do not need to write code.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-steps">
+    <h2 id="h-steps">The 13 steps</h2>
+    <p class="note">Three phases: build it, put it online, then refine it. Click a step to jump to it.</p>
+    <nav class="route" aria-label="Steps">
+      <ol style="--n: 13">
+        <li class="phase-build"><a href="#s01"><span class="n">01</span><span class="dot"></span>Brief</a></li>
+        <li class="phase-build"><a href="#s02"><span class="n">02</span><span class="dot"></span>Research</a></li>
+        <li class="phase-build"><a href="#s03"><span class="n">03</span><span class="dot"></span>First build</a></li>
+        <li class="phase-online"><a href="#s04"><span class="n">04</span><span class="dot"></span>GitHub Pages</a></li>
+        <li class="phase-online"><a href="#s05"><span class="n">05</span><span class="dot"></span>Contact form</a></li>
+        <li class="phase-online"><a href="#s06"><span class="n">06</span><span class="dot"></span>Client questions</a></li>
+        <li class="phase-online"><a href="#s07"><span class="n">07</span><span class="dot"></span>Domain</a></li>
+        <li class="phase-refine"><a href="#s08"><span class="n">08</span><span class="dot"></span>Polish</a></li>
+        <li class="phase-refine"><a href="#s09"><span class="n">09</span><span class="dot"></span>Review</a></li>
+        <li class="phase-refine"><a href="#s10"><span class="n">10</span><span class="dot"></span>A/B mock-ups</a></li>
+        <li class="phase-refine"><a href="#s11"><span class="n">11</span><span class="dot"></span>Phones</a></li>
+        <li class="phase-refine"><a href="#s12"><span class="n">12</span><span class="dot"></span>Full screen</a></li>
+        <li class="phase-refine"><a href="#s13"><span class="n">13</span><span class="dot"></span>Cache</a></li>
+      </ol>
+    </nav>
+    <div class="phases"><span style="--c: var(--asked)">build</span><span style="--c: var(--did)">online</span><span style="--c: var(--why)">refine</span></div>
+  </section>
+
+  <!-- ===================== BUILD ===================== -->
+
+  <article class="step" id="s01">
+    <div>
+      <div class="step-meta">Step 01 <span class="ph">· Build</span></div>
+      <h3>Write the brief</h3>
+      <p>The first prompt set the goal, pointed to the material, and said in what order we would work. It was spoken more than written, and that was fine.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Make a portfolio website for an artist. The art is in folders by category, so mirror them. Most titles can come from the file names. Use his printed book cover as the style guide: every plate on black, titles in a font like Optima. Add the CV and the statements in the same style. Use a design subagent to research simple but creative gallery ideas. Set it up as a Git repo first. We connect the domain once the client is happy. Ask questions if you need to.</div></div>
+      </div>
+      <div class="turns-note">Paraphrased and shortened. The real prompt was about 200 words.</div>
+      <div class="why"><span class="label">Why this way</span>A real reference (the book cover) says more than words like "elegant". Saying the order (repo first, domain later) stopped Claude from rushing ahead.</div>
+      <div class="back"><span class="label">Looking back</span>The book cover did most of the design work. If you have a printed piece, a logo or a site the client likes, give it to Claude as the style guide.</div>
+    </div>
+    <aside class="margin">
+      <p>You can talk to Claude like a person. Long, loose prompts are fine for a brief.</p>
+      <p>"Plates" = each artwork shown like a picture in a book.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s02">
+    <div>
+      <div class="step-meta">Step 02 <span class="ph">· Build</span></div>
+      <h3>Let a helper do the design research</h3>
+      <p>Claude started a design helper (a subagent) in the background. While it worked, Claude read the art files.</p>
+      <div class="turns">
+        <div class="turn"><div class="who cl">claude</div><div>The helper looked at the book cover and some of the art. It came back with:
+          <ul>
+            <li>a font plan: real Optima on Apple devices, and a free look-alike called Commissioner on other devices</li>
+            <li>three ways to show a gallery: <b>book</b> (one plate per screen), <b>contact sheet</b> (neat rows of small pictures) and <b>to scale</b> (paintings hung in one line at their true size compared to each other)</li>
+            <li>a layout for the page of each work</li>
+          </ul></div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>We asked for options, not one answer. Claude built all three gallery views, and the site has a small switch so visitors can choose.</div>
+      <div class="back"><span class="label">Looking back</span>We would not have thought of the "to scale" view ourselves. Research by a helper is cheap, so use it for the open questions.</div>
+    </div>
+    <aside class="margin">
+      <p>A subagent is a second Claude that does one job and reports back.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s03">
+    <div>
+      <div class="step-meta">Step 03 <span class="ph">· Build</span></div>
+      <h3>First build, checked in the browser</h3>
+      <p>Claude wrote a small Node script. It reads the art folders, makes web-sized copies of every image, and turns them into plain HTML pages. There is no framework and no server.</p>
+      <div class="turns">
+        <div class="turn"><div class="who cl">claude</div><div>Built 139 pages: home, three galleries in three views, one page per work, statement, CV and contact. Opened each kind of page in the browser pane, at computer size and phone size, and fixed what it saw.
+          <div class="ask"><span class="label">Wrote down every guess</span>Two years for one painting, spelling slips in titles, works in two folders. All of it went into a file called <code>QUESTIONS.md</code>, ready for the client.</div></div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>A static site (plain files) can be hosted for free and has almost nothing to break. The original art files (268 MB) stay out of Git. Only the small web copies go in.</div>
+      <div class="back"><span class="label">Looking back</span>The questions file was one of the best parts. Claude did not stop to ask about each small thing. It made a sensible guess and wrote it down, and the client checked them all at once.</div>
+    </div>
+    <aside class="margin">
+      <p>To run it on your own computer: <code>npm run dev</code></p>
+      <p>The site's text and titles live in two files, so they are easy to change later.</p>
+    </aside>
+  </article>
+
+  <!-- ===================== ONLINE ===================== -->
+
+  <article class="step" id="s04">
+    <div>
+      <div class="step-meta">Step 04 <span class="ph">· Online</span></div>
+      <h3>Put it online with GitHub Pages</h3>
+      <p>The site worked on the laptop. The client needed a link. GitHub Pages hosts plain sites for free, and each push to GitHub updates the live site.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Yes, turn on Pages.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>GitHub said no. The free plan has no Pages for private repos.
+          <div class="ask"><span class="label">Needs your OK</span>Option 1: make the repo public. Anyone can then read the code, the images and the questions file. Option 2: use Netlify or Cloudflare Pages, which needs a new account. I pick option 1.</div></div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Yes, make it public.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Made it public, turned on Pages, ran the deploy and checked the live link. Every page and image loaded.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>Free, quick, and no server to look after. The images would be public on the website anyway.</div>
+      <div class="careful"><span class="label">Be careful</span>"Public" means every file and every old version of every file is open to the world. The next step shows why that matters.</div>
+    </div>
+    <aside class="margin">
+      <p>Claude stops and asks before risky actions. Read the question before you click yes.</p>
+      <p>Check a repo with <code>gh repo view</code>.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s05">
+    <div>
+      <div class="step-meta">Step 05 <span class="ph">· Online</span></div>
+      <h3>A contact form, not an email address</h3>
+      <p>The first build showed the artist's email address. With the repo now public, that was a problem.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Don't put his actual email anywhere. It will get spam. Use a contact form on the site instead.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Took the email out of the site and the questions file. Added a form that sends through Web3Forms, a free service that forwards messages to an inbox. Each work page got an "enquire about this work" link that fills in the work's title.
+          <div class="ask"><span class="label">Needs your OK</span>The email is still in the first commit on GitHub. To remove it, I must rewrite the history and force push. That overwrites the history on GitHub. Allow it?</div></div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Yes, force push.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Rewrote the history as one clean commit and force pushed. Also deleted two old deploy copies that held the email. Saved a rule in its memory: never put a client's email on a public site or repo.</div></div>
+      </div>
+      <p>We tested the form with a key made on my own account first, so the test messages came to me. Then we pointed it at the artist's inbox.</p>
+      <div class="why"><span class="label">Why this way</span>A form keeps the address hidden. A test key on your own inbox lets you check it without bothering the client.</div>
+      <div class="back"><span class="label">Looking back</span>Search for private details (emails, phone numbers, keys) before you make a repo public, not after. Removing something from Git history is possible, but it takes a force push.</div>
+    </div>
+    <aside class="margin">
+      <p>Force push = replace the history on GitHub with yours. Only ever with a clear yes.</p>
+      <p>Claude's memory keeps rules like this for the next session.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s06">
+    <div>
+      <div class="step-meta">Step 06 <span class="ph">· Online</span></div>
+      <h3>Client questions, by number</h3>
+      <p>I sent the client the GitHub link to <code>QUESTIONS.md</code>. He does not need a GitHub account to read it. His answers came back to me, and I typed them in short.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Feedback. 1: it is 2026. 2: use the 1985 oil on canvas. 3: good. 4: correct. 5: all as written. … 10: codes all good, put them in a key somewhere, maybe a slide-out. 12: put both statements on the home page under the painting.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Applied every answer. Added a "key" panel for the medium codes, moved the statements, fixed the spellings, and marked each question as answered in the file.</div></div>
+      </div>
+      <p>A second round came later, after the review in step 09. That time I asked Claude to keep the answered questions in the file, so the client could see the whole story in one place.</p>
+      <div class="why"><span class="label">Why this way</span>Numbered questions get short answers. One list means one conversation with the client, not twenty.</div>
+      <div class="back"><span class="label">Looking back</span>The client never saw any code. He saw a list of plain questions and a live link to the site.</div>
+    </div>
+    <aside class="margin">
+      <p>You don't need full sentences. "1: yes, 2: no" is enough when the questions are numbered.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s07">
+    <div>
+      <div class="step-meta">Step 07 <span class="ph">· Online</span></div>
+      <h3>Connect the domain</h3>
+      <p>The site lived at a long github.io address. The artist already owned sorencarlberggarts.com, registered at Wix.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Let's hook up the domain. GitHub Pages is fine if it works. If not, what are other free or cheap hosts?</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>GitHub Pages works, at no cost. The order matters: first the records at Wix, then the switch on GitHub. Gave the exact records to add.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">How would this port to Wix? Probably easier to keep it static, but worth asking.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>It does not port. Wix can't take these files, so every page would be built again by hand, and it needs a paid monthly plan. Keep it static. The domain can stay registered at Wix.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">[screenshot of the Wix DNS screen] Remove and replace the 3 A records?</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Yes. Edit the three, add a fourth, change the <code>www</code> record. Then it checked the records were live, set the domain on GitHub, and turned on HTTPS.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>DNS is the one part Claude could not do for us, because it is in someone else's account. So it gave clear steps, and we sent screenshots back.</div>
+      <div class="back"><span class="label">Looking back</span>A screenshot plus a short question ("this one?") is the fastest way to get help with a website you click through yourself.</div>
+    </div>
+    <aside class="margin">
+      <p>A records point the domain at GitHub's servers. The CNAME points <code>www</code> at the same place.</p>
+      <p>Changes can take minutes to hours to reach everyone.</p>
+    </aside>
+  </article>
+
+  <!-- ===================== REFINE ===================== -->
+
+  <article class="step" id="s08">
+    <div>
+      <div class="step-meta">Step 08 <span class="ph">· Refine</span></div>
+      <h3>Polish, one idea at a time</h3>
+      <p>Using the live site, I noticed small things and asked about them one at a time.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">The top menu disappears when I click "statement". Maybe it could shrink or be sticky, with a smooth scroll.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Just a question at this point: is there any way to do a groovy page transition?</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Yes. Browsers have a built-in feature for this. Two levels: a gentle dissolve, or the painting grows from the gallery into its own page. I pick the grow.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Can you give me a brief demo?</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Built it on a separate branch, so the live site stayed the same, and showed it in the preview.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Is that just a fade? It looks nice, but you said a morph.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Fair point. From the book view the painting hardly moves, so it looks like a fade. Made the grow slower and clearer, and suggested trying it from the contact sheet.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Looks good. Let's put it live.</div></div>
+      </div>
+      <p>Other small rounds in this phase: click zones on the left and right of a painting, swipe on phones, a close button, softer hover fades, and a bolder icon.</p>
+      <div class="why"><span class="label">Why this way</span>"Just a question" gets an answer before any code changes. A demo on a branch lets you try it without risk.</div>
+      <div class="back"><span class="label">Looking back</span>Say it plainly when something is not what you expected. Claude explained why, and fixed it in one round.</div>
+    </div>
+    <aside class="margin">
+      <p>A branch is a side copy of the code. You can try things there and throw it away.</p>
+      <p>Each small change was one prompt, one push, live in about a minute.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s09">
+    <div>
+      <div class="step-meta">Step 09 <span class="ph">· Refine</span></div>
+      <h3>A review that only reports</h3>
+      <p>The site looked done to us. Before calling it finished, we wanted a second look from fresh eyes.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Create some agents and do a UX and UI design review. Look for little bugs and nice improvements. Don't change anything, just report back.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Ran four reviewers side by side:
+          <ul>
+            <li>look and layout, in a real browser, at computer and phone sizes</li>
+            <li>accessibility: keyboard, screen readers, contrast</li>
+            <li>bugs in the clicking, swiping and keys code</li>
+            <li>speed, search engines, share previews and text slips</li>
+          </ul>
+          Then it checked the biggest findings itself and sent one combined list: 10 bugs, layout polish, nice-to-haves, and questions for the client.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Work through all the bugs and fix them. Add the new questions for the client, but keep the answered ones.</div></div>
+      </div>
+      <p>Two findings stood out:</p>
+      <ul>
+        <li>Works the client asked us to remove could still be opened by their direct web address.</li>
+        <li>The life drawings were not in A to Z order, even though Claude had told me they were.</li>
+      </ul>
+      <div class="why"><span class="label">Why this way</span>A report first means nothing changes by surprise. We chose what to fix.</div>
+      <div class="back"><span class="label">Looking back</span>The review caught a wrong claim Claude made earlier. Claude is usually right, but not always. A second check is worth it once, near the end. It uses more of your usage, so not after every change.</div>
+    </div>
+    <aside class="margin">
+      <p>"Don't change anything, just report back" is a very useful sentence.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s10">
+    <div>
+      <div class="step-meta">Step 10 <span class="ph">· Refine</span></div>
+      <h3>Compare the nice-to-haves, A next to B</h3>
+      <p>The review suggested five nice-to-haves. It is hard to decide from words.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Give me a mock-up of the nice-to-haves. Show A and B side by side so I can compare them.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Made one local page with five pairs, using the real art and the site's own styles: the top bar, the key button, the to-scale view, a zoom magnifier, and a cropped drawing. You could click and scroll each one.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">Yes on all but the cropped photo. Keep the artwork as supplied. I like the magnifier.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>Seeing two options next to each other makes the choice fast. The mock-up stayed on the laptop and never went live.</div>
+      <div class="back"><span class="label">Looking back</span>We did the same thing for the style of this teaching site: four mock-ups, then a choice.</div>
+    </div>
+    <aside class="margin">
+      <p>Ask for A/B whenever you catch yourself saying "I'm not sure what it would look like".</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s11">
+    <div>
+      <div class="step-meta">Step 11 <span class="ph">· Refine</span></div>
+      <h3>Fixes from a real phone</h3>
+      <p>Claude checks pages in its own browser at phone size. It still missed things that only showed on a real iPhone.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">The scale bar stays on screen on desktop, but it scrolls away on mobile. Worth a look?</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">There's a small gap on my iPhone. The image goes under the bar and shows again as a thin strip at the very top.</div></div>
+        <div class="turn"><div class="who me">me</div><div class="said">The menu scrolls away on mobile. Maybe a back-to-top button, or a hamburger menu? Thoughts?</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Add a small back-to-top button, and skip the hamburger: it hides six words behind one more tap. The gap came from a menu bar 52.5 pixels tall, rounded down. Fixed both.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>Describe exactly what you see and where. "A thin strip at the very top" was enough for Claude to find a half-pixel bug.</div>
+      <div class="back"><span class="label">Looking back</span>Check on a real phone earlier, not only at the end. Ask "thoughts?" when you are not sure; Claude will give a view and a reason.</div>
+    </div>
+    <aside class="margin">
+      <p>Claude said each time what it had checked, and what it had not ("not on a real iPhone").</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s12">
+    <div>
+      <div class="step-meta">Step 12 <span class="ph">· Refine</span></div>
+      <h3>Change your mind: full screen instead of zoom</h3>
+      <p>After living with the magnifier from step 10 for a while, it felt wrong for the art.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">I'm having second thoughts about the zoom. It distracts from the whole piece. Could a full-screen view be done in a clever way?</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Removed the magnifier. Click a painting and it grows to fill the window on black. Arrows or a swipe go to the next work, Esc closes it. It does not use the browser's own full-screen mode, because iPhones do not support it.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>The art is the point. A tool that shows less of it at a time was the wrong tool.</div>
+      <div class="back"><span class="label">Looking back</span>It is fine to undo something you chose before. With Claude, a change of mind costs one prompt.</div>
+    </div>
+    <aside class="margin">
+      <p>Live with a change for a day before you judge it.</p>
+    </aside>
+  </article>
+
+  <article class="step" id="s13">
+    <div>
+      <div class="step-meta">Step 13 <span class="ph">· Refine</span></div>
+      <h3>Cache-busting, already done</h3>
+      <p>Browsers keep copies of files, so after a change they can show the old version. I asked about a common fix.</p>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Maybe add a cache buster to the JavaScript and CSS, from a build number or a hash of the file.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>The site already does this. Each build adds a short fingerprint of the file to its link, for example <code>site.css?v=af952c99</code>. Changed nothing. The one gap is that GitHub Pages lets browsers keep a page for up to 10 minutes. After a deploy, press Cmd + Shift + R to reload.</div></div>
+      </div>
+      <div class="why"><span class="label">Why this way</span>Checking first is cheaper than building something twice.</div>
+      <div class="back"><span class="label">Looking back</span>A good answer can be "nothing to do". Claude had added this quietly in step 08 and mentioned it in one line, which I had missed.</div>
+    </div>
+    <aside class="margin">
+      <p>Cache = a copy your browser keeps so pages load faster. Sometimes it keeps it too long.</p>
+    </aside>
+  </article>
+
+  <!-- ===================== LOOP / PATTERNS ===================== -->
+
+  <section aria-labelledby="h-loop">
+    <h2 id="h-loop">How the refine phase worked</h2>
+    <p class="note">The first build took about twenty minutes. Most of the time went into this loop.</p>
+    <div class="loop">
+      <svg viewBox="-40 0 380 290" role="img" aria-label="A loop: ask, mock-up, compare, decide, fix, check, and back to ask">
+        <circle cx="150" cy="145" r="105" fill="none" stroke="var(--rule)" stroke-width="10"/>
+        <circle cx="150" cy="145" r="105" fill="none" stroke="var(--why)" stroke-width="3" stroke-dasharray="6 6"/>
+        <g fill="var(--paper)" stroke="var(--ink)" stroke-width="3">
+          <circle cx="150" cy="40" r="8"/><circle cx="241" cy="92" r="8"/><circle cx="241" cy="198" r="8"/>
+          <circle cx="150" cy="250" r="8"/><circle cx="59" cy="198" r="8"/><circle cx="59" cy="92" r="8"/>
+        </g>
+        <g font-family="Instrument Sans, sans-serif" font-size="15" font-weight="600" fill="var(--ink)">
+          <text x="150" y="22" text-anchor="middle">ask</text>
+          <text x="256" y="88">mock-up</text>
+          <text x="256" y="204">compare</text>
+          <text x="150" y="278" text-anchor="middle">decide</text>
+          <text x="44" y="204" text-anchor="end">fix</text>
+          <text x="44" y="88" text-anchor="end">check</text>
+        </g>
+      </svg>
+      <div class="table-scroll">
+      <table class="plain">
+        <tbody>
+          <tr><th>Ask</th><td>One change per prompt, in plain words. Say what you see, not how to code it.</td></tr>
+          <tr><th>Mock-up</th><td>When you can't picture a change, ask for A next to B on one page.</td></tr>
+          <tr><th>Client questions</th><td>One numbered list in <code>QUESTIONS.md</code>. Send the link, get answers, apply them all at once.</td></tr>
+          <tr><th>Review</th><td>Once near the end: a few agents, report only. Then fix.</td></tr>
+          <tr><th>Check</th><td>Claude checks in its browser. You check on a real phone.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-patterns">
+    <h2 id="h-patterns">Prompts worth reusing</h2>
+    <p class="note">Short phrases that did a lot of work in this project.</p>
+    <div class="grid3">
+      <div class="card"><h4>Ask before building</h4><p><q>Just a question at this point: is there any way to …?</q></p><p>You get options and a view, and nothing changes yet.</p></div>
+      <div class="card"><h4>Try it safely</h4><p><q>Can you give me a brief demo?</q></p><p>Claude builds it on a branch and shows it locally.</p></div>
+      <div class="card"><h4>Compare</h4><p><q>Show A and B side by side so I can compare.</q></p><p>Fast decisions on looks.</p></div>
+      <div class="card"><h4>Review only</h4><p><q>Don't change anything, just report back.</q></p><p>You decide what gets fixed.</p></div>
+      <div class="card"><h4>Push back</h4><p><q>Is that just a fade? You said a morph.</q></p><p>Say it when the result is not what you expected.</p></div>
+      <div class="card"><h4>Ask for a view</h4><p><q>A back-to-top button or a hamburger menu? Thoughts?</q></p><p>Claude gives a pick and a reason. You still decide.</p></div>
+      <div class="card"><h4>Show, don't describe</h4><p>A screenshot plus <q>This one?</q></p><p>Best for screens Claude can't see, like a DNS page.</p></div>
+      <div class="card"><h4>Short answers</h4><p><q>1: yes. 2: use the 1985 one. 3: good.</q></p><p>Numbered questions let you answer in a few words.</p></div>
+      <div class="card"><h4>Change your mind</h4><p><q>I'm having second thoughts about …</q></p><p>Undoing a choice costs one prompt.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rules">
+    <h2 id="h-rules">Rules we kept</h2>
+    <ol class="rules">
+      <li><span><b>Approve risky actions yourself.</b> Making a repo public, force pushing, deleting. Claude asks first. Read what it asks.</span></li>
+      <li><span><b>Check it in a browser.</b> Claude checks in its own browser pane. You check on your own phone before you call it done.</span></li>
+      <li><span><b>No secrets in a public repo.</b> No passwords, no private keys, no client email addresses or phone numbers that they did not ask to show.</span></li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="h-diff">
+    <h2 id="h-diff">What we would do differently</h2>
+    <div class="prose">
+      <ul>
+        <li>Look for private details before making the repo public, so no history rewrite is needed.</li>
+        <li>Test on a real phone from the first build, not only near the end.</li>
+        <li>Read the last lines of each Claude reply. Small but useful notes are often there (see step 13).</li>
+      </ul>
+    </div>
+  </section>
+
+  <nav class="pager" aria-label="More">
+    <a href="../index.html">← All case studies</a>
+    <a href="../toolkit.html">The Toolkit →</a>
+  </nav>
+  </main>
+
+  <footer>Website notes · Case study 1</footer>
+</div>
+</body>
+</html>
