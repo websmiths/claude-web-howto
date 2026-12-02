@@ -23,14 +23,15 @@
     <div>
       <div class="crumb"><a href="../index.html">Case studies</a> / 2</div>
       <h1>Building this teaching site</h1>
-      <p class="lede">A short, slightly circular one. How we made the site you are reading: an outline first, four style mock-ups, facts taken from the record of case study 1, and a private GitHub repo.</p>
+      <p class="lede">A short, slightly circular one. How we made the site you are reading: an outline first, four style mock-ups, facts taken from the record of case study 1, and a GitHub repo, private first and then public.</p>
     </div>
     <dl class="facts">
-      <div><dt>Result</dt><dd>This site: home, toolkit, two case studies and a template</dd></div>
+      <div><dt>Content</dt><dd>Home, toolkit, two case studies and a template</dd></div>
       <div><dt>Time</dt><dd>About 40 minutes of chat</dd></div>
       <div><dt>Prompts</dt><dd>6: one in the first session, five here</dd></div>
       <div><dt>Rounds</dt><dd>1 outline, 4 style mock-ups, 2 palettes, 2 commits</dd></div>
-      <div><dt>Cost</dt><dd>Free. A private GitHub repo, not published yet.</dd></div>
+      <div><dt>Result</dt><dd><a href="https://websmiths.github.io/claude-web-howto/">Live on GitHub Pages</a></dd></div>
+      <div><dt>Cost</dt><dd>Free. A public GitHub repo with GitHub Pages.</dd></div>
       <div><dt>Tools</dt><dd>Claude Code (a side session), the browser pane, Git, <code>gh</code></dd></div>
     </dl>
   </div>
@@ -214,7 +215,7 @@
   <article class="step" id="s08">
     <div>
       <div class="step-meta">Step 08 <span class="ph">· Build and ship</span></div>
-      <h3>A Git repo, pushed to GitHub as private</h3>
+      <h3>A Git repo on GitHub: private first, then public</h3>
       <div class="turns">
         <div class="turn"><div class="who me">me</div><div class="said">Make it a git repo and push it to GitHub.</div></div>
         <div class="turn"><div class="who cl">claude</div><div>Checked that <code>gh</code> was signed in and the repo name was free. Made the repo, the first commit, and a <b>private</b> GitHub repo, all with one command:
@@ -222,6 +223,10 @@
       </div>
       <div class="why"><span class="label">Why this way</span>I did not say public or private. Private is the safe default. Public can come later with one setting, but once public, you cannot be sure who saw it.</div>
       <div class="careful"><span class="label">Before you make it public</span>Each commit stores the author's name and email. Check that you are happy for those to be seen, as well as the files.</div>
+      <div class="turns">
+        <div class="turn"><div class="who me">me</div><div class="said">Public, with Pages. Just make sure there's no sensitive info in there.</div></div>
+        <div class="turn"><div class="who cl">claude</div><div>Searched every file in every commit for emails, phone numbers, keys and names. The only matches were the safety tips themselves. Made the repo public, turned on GitHub Pages, and checked that each page loads on the live address.</div></div>
+      </div>
     </div>
     <aside class="margin">
       <p>To host it on GitHub Pages for free, the repo would need to be public. See case study 1, step 04.</p>
